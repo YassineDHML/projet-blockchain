@@ -22,6 +22,10 @@
     "net:poa": "node network/net.mjs up poa",
     "net:status": "node network/net.mjs status",
     "net:preuve": "node network/preuve-synchro.mjs",
-    "net:down": "node network/net.mjs down"
+    "net:down": "node network/net.mjs down",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:pow": "hardhat run scripts/deployer.js --network pow",
+    "deploy:poa": "hardhat run scripts/deployer.js --network poa"
   }
 }

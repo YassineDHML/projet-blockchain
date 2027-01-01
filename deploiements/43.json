@@ -1,0 +1,10 @@
+{
+  "reseau": "poa",
+  "chainId": 43,
+  "adresse": "0x188C17BABEE3139DB78d09873a02bd825A76447f",
+  "admin": "0x90833375abA8a531ad3a0863aBd9B89d0bFfE38a",
+  "issuer": "0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe",
+  "bloc": 84,
+  "transaction": "0x1ff4683bb2c2a1def9c80f733c47c6961ee8166698fd3258b5d9e1e26003f4db",
+  "gasUsed": 1212006
+}
