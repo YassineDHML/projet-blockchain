@@ -1,0 +1,209 @@
+== universite
+INFO [01-01|14:23:59.270] Looking for peers                        peercount=0 tried=2 static=2
+INFO [01-01|14:23:59.536] Successfully sealed new block            number=233 sealhash=3580ff..5c37e7 hash=e649e5..461887 elapsed=5.034s
+WARN [01-01|14:23:59.536] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:09.826] Looking for peers                        peercount=0 tried=0 static=2
+INFO [01-01|14:24:19.274] Chain reorg detected                     number=232 hash=b0d97a..2ca62d drop=1 dropfrom=e649e5..461887 add=1 addfrom=b0e0cd..134874
+INFO [01-01|14:24:19.274] Imported new chain segment               number=233 hash=b0e0cd..134874 blocks=1 txs=0 mgas=0.000 elapsed="480.927µs" mgasps=0.000  dirty=14.10KiB
+INFO [01-01|14:24:19.275] Successfully sealed new block            number=234 sealhash=223c0c..404e64 hash=d9f5ac..ae50e3 elapsed="405.123µs"
+WARN [01-01|14:24:19.276] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:24.078] Imported new chain segment               number=235 hash=b7fc7e..c11024 blocks=1 txs=0 mgas=0.000 elapsed="189.61µs"  mgasps=0.000  dirty=14.10KiB
+INFO [01-01|14:24:24.826] Looking for peers                        peercount=1 tried=2 static=2
+INFO [01-01|14:24:29.995] Successfully sealed new block            number=236 sealhash=60c469..26c3fc hash=9d33e6..7a397d elapsed=5.916s
+WARN [01-01|14:24:29.995] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:34.458] Imported new chain segment               number=237 hash=bd1db1..d9343f blocks=1 txs=0 mgas=0.000 elapsed="241.916µs" mgasps=0.000  dirty=14.10KiB
+INFO [01-01|14:24:39.538] Successfully sealed new block            number=238 sealhash=674cd6..522d8e hash=6859b4..82dd47 elapsed=5.079s
+WARN [01-01|14:24:39.538] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:40.133] Looking for peers                        peercount=0 tried=0 static=2
+INFO [01-01|14:24:52.663] Submitted transaction                    hash=0x538c698f977f3ff3224be408e54c5c4d4085ca7c425a0512ef0dc5c7eaf83bfe from=0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe nonce=242 recipient=0x188C17BABEE3139DB78d09873a02bd825A76447f value=0
+WARN [01-01|14:24:53.542] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:54.266] Looking for peers                        peercount=0 tried=0 static=2
+INFO [01-01|14:25:09.268] Looking for peers                        peercount=0 tried=2 static=2
+INFO [01-01|14:25:19.824] Looking for peers                        peercount=0 tried=0 static=2
+INFO [01-01|14:25:26.492] Imported new chain segment               number=239 hash=7ec1f0..f9ac82 blocks=1 txs=1 mgas=0.049 elapsed="622.934µs" mgasps=78.719 dirty=16.74KiB
+INFO [01-01|14:25:29.270] Chain reorg detected                     number=238 hash=6859b4..82dd47 drop=1 dropfrom=7ec1f0..f9ac82 add=1 addfrom=5f1cfe..86da37
+INFO [01-01|14:25:29.271] Imported new chain segment               number=239 hash=5f1cfe..86da37 blocks=1 txs=0 mgas=0.000 elapsed="443.125µs" mgasps=0.000  dirty=16.74KiB
+INFO [01-01|14:25:32.001] Successfully sealed new block            number=240 sealhash=6eaf7f..c9183c hash=2a78b2..0c1568 elapsed=2.729s
+INFO [01-01|14:25:32.001] "😱 block lost"                           number=233 hash=e649e5..461887
+WARN [01-01|14:25:32.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:37.001] Imported new chain segment               number=241 hash=8b045e..93e1b7 blocks=1 txs=0 mgas=0.000 elapsed="206.112µs" mgasps=0.000  dirty=18.91KiB
+INFO [01-01|14:25:42.001] Imported new chain segment               number=242 hash=49b20f..9e7f65 blocks=1 txs=0 mgas=0.000 elapsed="233.913µs" mgasps=0.000  dirty=18.91KiB
+INFO [01-01|14:25:47.000] Successfully sealed new block            number=243 sealhash=5ede10..b5374a hash=79e30a..bace3b elapsed=4.998s
+WARN [01-01|14:25:47.001] Block sealing failed                     err="signed recently, must wait for others"
+== ministere
+INFO [01-01|14:23:55.744] Got interrupt, shutting down... 
+INFO [01-01|14:23:55.744] HTTP server stopped                      endpoint=[::]:8545
+INFO [01-01|14:23:55.744] HTTP server stopped                      endpoint=127.0.0.1:8551
+INFO [01-01|14:23:55.744] IPC endpoint closed                      url=/data/geth.ipc
+INFO [01-01|14:23:55.745] Ethereum protocol stopped 
+INFO [01-01|14:23:55.745] Looking for peers                        peercount=1 tried=1 static=2
+INFO [01-01|14:23:55.745] Transaction pool stopped 
+INFO [01-01|14:23:55.746] Writing cached state to disk             block=232 hash=b0d97a..2ca62d root=bfc98d..1e31dd
+INFO [01-01|14:23:55.746] Persisted trie from memory database      nodes=26 size=4.41KiB time="538.531µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=21 livesize=5.06KiB
+INFO [01-01|14:23:55.747] Writing cached state to disk             block=231 hash=70f8bc..4418b5 root=bfc98d..1e31dd
+INFO [01-01|14:23:55.747] Persisted trie from memory database      nodes=0  size=0.00B   time="2.5µs"     gcnodes=0 gcsize=0.00B gctime=0s livenodes=21 livesize=5.06KiB
+INFO [01-01|14:23:55.747] Writing cached state to disk             block=105 hash=bb82fc..849ffc root=aae3af..9571e8
+INFO [01-01|14:23:55.747] Persisted trie from memory database      nodes=0  size=0.00B   time="2.1µs"     gcnodes=0 gcsize=0.00B gctime=0s livenodes=21 livesize=5.06KiB
+INFO [01-01|14:23:55.747] Writing snapshot state to disk           root=dcc06d..bf7ffa
+INFO [01-01|14:23:55.747] Persisted trie from memory database      nodes=0  size=0.00B   time="1.2µs"     gcnodes=0 gcsize=0.00B gctime=0s livenodes=21 livesize=5.06KiB
+INFO [01-01|14:23:55.747] Writing clean trie cache to disk         path=/data/geth/triecache threads=12
+INFO [01-01|14:23:55.752] Persisted the clean trie cache           path=/data/geth/triecache elapsed=4.777ms
+INFO [01-01|14:23:55.752] Blockchain stopped 
+INFO [01-01|14:25:16.401] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [01-01|14:25:16.402] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [01-01|14:25:16.404] Set global gas cap                       cap=50,000,000
+INFO [01-01|14:25:16.406] Allocated trie memory caches             clean=154.00MiB dirty=256.00MiB
+INFO [01-01|14:25:16.406] Using leveldb as the backing database 
+INFO [01-01|14:25:16.406] Allocated cache and file handles         database=/data/geth/chaindata cache=512.00MiB handles=524,288
+INFO [01-01|14:25:16.422] Using LevelDB as the backing database 
+INFO [01-01|14:25:16.429] Opened ancient database                  database=/data/geth/chaindata/ancient/chain readonly=false
+INFO [01-01|14:25:16.430] Initialising Ethereum protocol           network=43 dbversion=8
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [01-01|14:25:16.436] Chain ID:  43 (unknown) 
+INFO [01-01|14:25:16.436] Consensus: Clique (proof-of-authority) 
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] Pre-Merge hard forks (block based): 
+INFO [01-01|14:25:16.436]  - Homestead:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/homestead.md) 
+INFO [01-01|14:25:16.436]  - Tangerine Whistle (EIP 150): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/tangerine-whistle.md) 
+INFO [01-01|14:25:16.436]  - Spurious Dragon/1 (EIP 155): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [01-01|14:25:16.436]  - Spurious Dragon/2 (EIP 158): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [01-01|14:25:16.436]  - Byzantium:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/byzantium.md) 
+INFO [01-01|14:25:16.436]  - Constantinople:              #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/constantinople.md) 
+INFO [01-01|14:25:16.436]  - Petersburg:                  #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/petersburg.md) 
+INFO [01-01|14:25:16.436]  - Istanbul:                    #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/istanbul.md) 
+INFO [01-01|14:25:16.436]  - Berlin:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/berlin.md) 
+INFO [01-01|14:25:16.436]  - London:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/london.md) 
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] The Merge is not yet available for this network! 
+INFO [01-01|14:25:16.436]  - Hard-fork specification: https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md 
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] Post-Merge hard forks (timestamp based): 
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [01-01|14:25:16.436]  
+INFO [01-01|14:25:16.436] Loaded most recent local block           number=232 hash=b0d97a..2ca62d td=436 age=1m22s
+INFO [01-01|14:25:16.465] Loaded local transaction journal         transactions=1 dropped=1
+INFO [01-01|14:25:16.465] Regenerated local transaction journal    transactions=0 accounts=0
+INFO [01-01|14:25:16.466] Gasprice oracle is ignoring threshold set threshold=2
+WARN [01-01|14:25:16.466] Engine API enabled                       protocol=eth
+WARN [01-01|14:25:16.466] Engine API started but chain not configured for merge yet 
+INFO [01-01|14:25:16.466] Starting peer-to-peer node               instance=Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3
+INFO [01-01|14:25:16.483] Mapped network port                      proto=tcp extport=30304 intport=30304 interface=ExtIP(172.42.0.12)
+INFO [01-01|14:25:16.484] IPC endpoint opened                      url=/data/geth.ipc
+INFO [01-01|14:25:16.484] Loaded JWT secret file                   path=/data/geth/jwtsecret crc32=0xdbda3cc6
+INFO [01-01|14:25:16.484] New local node record                    seq=1,798,811,692,517 id=4dbcccba4fc14da8 ip=172.42.0.12 udp=0 tcp=30304
+INFO [01-01|14:25:16.485] Started P2P networking                   self="enode://4b038320df661c6fc628f0c52a9802ba02e83d0b654fbbdbda362b0d6a058dff86275267a85ab4b47cee5cf8932fed5eaa333724cb59b3f8a1f039cf7a258fee@172.42.0.12:30304?discport=0"
+INFO [01-01|14:25:16.485] HTTP server started                      endpoint=[::]:8545 auth=false prefix= cors= vhosts=localhost,127.0.0.1
+INFO [01-01|14:25:16.485] WebSocket enabled                        url=ws://127.0.0.1:8551
+INFO [01-01|14:25:16.485] HTTP server started                      endpoint=127.0.0.1:8551 auth=true  prefix= cors=localhost vhosts=localhost
+INFO [01-01|14:25:16.548] Unlocked account                         address=0x60DD215Ea62a2AD5A5dFdF50142c62ae5B5a95e8
+INFO [01-01|14:25:16.549] Transaction pool price threshold updated price=0
+INFO [01-01|14:25:16.549] Updated mining threads                   threads=0
+INFO [01-01|14:25:16.549] Transaction pool price threshold updated price=1,000,000,000
+WARN [01-01|14:25:16.549] Block sealing failed                     err="signed recently, must wait for others"
+WARN [01-01|14:25:20.551] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:26.484] Block synchronisation started 
+INFO [01-01|14:25:26.486] Mining aborted due to sync 
+INFO [01-01|14:25:26.489] Imported new chain segment               number=238 hash=6859b4..82dd47 blocks=6 txs=0 mgas=0.000 elapsed=1.259ms     mgasps=0.000 dirty=0.00B     ignored=1
+INFO [01-01|14:25:26.491] Successfully sealed new block            number=239 sealhash=534731..4f5c70 hash=7ec1f0..f9ac82 elapsed="445.125µs"
+WARN [01-01|14:25:26.491] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:29.773] Chain reorg detected                     number=238 hash=6859b4..82dd47 drop=1 dropfrom=7ec1f0..f9ac82 add=1 addfrom=5f1cfe..86da37
+INFO [01-01|14:25:29.773] Imported new chain segment               number=239 hash=5f1cfe..86da37 blocks=1 txs=0 mgas=0.000 elapsed="432.924µs" mgasps=0.000 dirty=2.64KiB
+INFO [01-01|14:25:32.002] Imported new chain segment               number=240 hash=2a78b2..0c1568 blocks=1 txs=1 mgas=0.049 elapsed="695.239µs" mgasps=70.533 dirty=4.81KiB
+INFO [01-01|14:25:37.000] Successfully sealed new block            number=241 sealhash=f4eca6..d966b6 hash=8b045e..93e1b7 elapsed=4.997s
+WARN [01-01|14:25:37.000] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:42.002] Imported new chain segment               number=242 hash=49b20f..9e7f65 blocks=1 txs=0 mgas=0.000 elapsed="251.814µs" mgasps=0.000  dirty=4.81KiB
+INFO [01-01|14:25:47.002] Imported new chain segment               number=243 hash=79e30a..bace3b blocks=1 txs=0 mgas=0.000 elapsed="279.215µs" mgasps=0.000  dirty=4.81KiB
+== verificateur
+INFO [01-01|14:23:55.745] Looking for peers                        peercount=0 tried=0 static=0
+INFO [01-01|14:23:58.896] Chain reorg detected                     number=231 hash=70f8bc..4418b5 drop=1 dropfrom=5720f4..455cb4 add=1 addfrom=b0d97a..2ca62d
+INFO [01-01|14:23:58.897] Imported new chain segment               number=232 hash=b0d97a..2ca62d blocks=1 txs=0 mgas=0.000 elapsed="712.34µs"  mgasps=0.000  dirty=13.24KiB
+INFO [01-01|14:23:59.001] Successfully sealed new block            number=233 sealhash=fda8e4..1143de hash=b0e0cd..134874 elapsed=103.681ms
+WARN [01-01|14:23:59.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:19.272] Looking for peers                        peercount=1 tried=0 static=0
+INFO [01-01|14:24:19.276] Imported new chain segment               number=234 hash=d9f5ac..ae50e3 blocks=1 txs=0 mgas=0.000 elapsed="202.211µs" mgasps=0.000  dirty=13.24KiB
+INFO [01-01|14:24:24.077] Successfully sealed new block            number=235 sealhash=fda3f7..17a4a2 hash=b7fc7e..c11024 elapsed=4.803s
+WARN [01-01|14:24:24.078] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:29.996] Imported new chain segment               number=236 hash=9d33e6..7a397d blocks=1 txs=0 mgas=0.000 elapsed="233.913µs" mgasps=0.000  dirty=13.24KiB
+INFO [01-01|14:24:34.457] Successfully sealed new block            number=237 sealhash=ecb740..1371f1 hash=bd1db1..d9343f elapsed=4.460s
+WARN [01-01|14:24:34.457] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:24:39.539] Imported new chain segment               number=238 hash=6859b4..82dd47 blocks=1 txs=0 mgas=0.000 elapsed="236.817µs" mgasps=0.000  dirty=13.24KiB
+INFO [01-01|14:24:40.132] Got interrupt, shutting down... 
+INFO [01-01|14:24:40.132] HTTP server stopped                      endpoint=[::]:8545
+INFO [01-01|14:24:40.132] HTTP server stopped                      endpoint=127.0.0.1:8551
+INFO [01-01|14:24:40.132] IPC endpoint closed                      url=/data/geth.ipc
+INFO [01-01|14:24:40.132] Ethereum protocol stopped 
+INFO [01-01|14:24:40.132] Looking for peers                        peercount=0 tried=0 static=0
+INFO [01-01|14:24:40.132] Transaction pool stopped 
+INFO [01-01|14:24:40.133] Writing cached state to disk             block=238 hash=6859b4..82dd47 root=bfc98d..1e31dd
+INFO [01-01|14:24:40.134] Persisted trie from memory database      nodes=26 size=4.41KiB time="268.319µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=18 livesize=4.47KiB
+INFO [01-01|14:24:40.134] Writing cached state to disk             block=237 hash=bd1db1..d9343f root=bfc98d..1e31dd
+INFO [01-01|14:24:40.134] Persisted trie from memory database      nodes=0  size=0.00B   time="2.1µs"     gcnodes=0 gcsize=0.00B gctime=0s livenodes=18 livesize=4.47KiB
+INFO [01-01|14:24:40.134] Writing cached state to disk             block=111 hash=9a36a2..613742 root=aae3af..9571e8
+INFO [01-01|14:24:40.134] Persisted trie from memory database      nodes=0  size=0.00B   time="2.401µs"   gcnodes=0 gcsize=0.00B gctime=0s livenodes=18 livesize=4.47KiB
+INFO [01-01|14:24:40.134] Writing snapshot state to disk           root=dcc06d..bf7ffa
+INFO [01-01|14:24:40.134] Persisted trie from memory database      nodes=0  size=0.00B   time="1µs"       gcnodes=0 gcsize=0.00B gctime=0s livenodes=18 livesize=4.47KiB
+INFO [01-01|14:24:40.134] Writing clean trie cache to disk         path=/data/geth/triecache threads=12
+INFO [01-01|14:24:40.138] Persisted the clean trie cache           path=/data/geth/triecache elapsed=3.428ms
+INFO [01-01|14:24:40.138] Blockchain stopped 
+INFO [01-01|14:25:26.923] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [01-01|14:25:26.924] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [01-01|14:25:26.927] Set global gas cap                       cap=50,000,000
+INFO [01-01|14:25:26.928] Allocated trie memory caches             clean=154.00MiB dirty=256.00MiB
+INFO [01-01|14:25:26.928] Using leveldb as the backing database 
+INFO [01-01|14:25:26.928] Allocated cache and file handles         database=/data/geth/chaindata cache=512.00MiB handles=524,288
+INFO [01-01|14:25:26.945] Using LevelDB as the backing database 
+INFO [01-01|14:25:26.951] Opened ancient database                  database=/data/geth/chaindata/ancient/chain readonly=false
+INFO [01-01|14:25:26.952] Initialising Ethereum protocol           network=43 dbversion=8
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [01-01|14:25:26.959] Chain ID:  43 (unknown) 
+INFO [01-01|14:25:26.959] Consensus: Clique (proof-of-authority) 
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] Pre-Merge hard forks (block based): 
+INFO [01-01|14:25:26.959]  - Homestead:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/homestead.md) 
+INFO [01-01|14:25:26.959]  - Tangerine Whistle (EIP 150): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/tangerine-whistle.md) 
+INFO [01-01|14:25:26.959]  - Spurious Dragon/1 (EIP 155): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [01-01|14:25:26.959]  - Spurious Dragon/2 (EIP 158): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [01-01|14:25:26.959]  - Byzantium:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/byzantium.md) 
+INFO [01-01|14:25:26.959]  - Constantinople:              #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/constantinople.md) 
+INFO [01-01|14:25:26.959]  - Petersburg:                  #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/petersburg.md) 
+INFO [01-01|14:25:26.959]  - Istanbul:                    #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/istanbul.md) 
+INFO [01-01|14:25:26.959]  - Berlin:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/berlin.md) 
+INFO [01-01|14:25:26.959]  - London:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/london.md) 
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] The Merge is not yet available for this network! 
+INFO [01-01|14:25:26.959]  - Hard-fork specification: https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md 
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] Post-Merge hard forks (timestamp based): 
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [01-01|14:25:26.959]  
+INFO [01-01|14:25:26.959] Loaded most recent local block           number=238 hash=6859b4..82dd47 td=444 age=47s
+INFO [01-01|14:25:26.985] Loaded local transaction journal         transactions=0 dropped=0
+INFO [01-01|14:25:26.985] Regenerated local transaction journal    transactions=0 accounts=0
+INFO [01-01|14:25:26.986] Gasprice oracle is ignoring threshold set threshold=2
+WARN [01-01|14:25:26.986] Engine API enabled                       protocol=eth
+WARN [01-01|14:25:26.986] Engine API started but chain not configured for merge yet 
+INFO [01-01|14:25:26.986] Starting peer-to-peer node               instance=Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3
+INFO [01-01|14:25:27.002] Mapped network port                      proto=tcp extport=30305 intport=30305 interface=ExtIP(172.42.0.13)
+INFO [01-01|14:25:27.003] IPC endpoint opened                      url=/data/geth.ipc
+INFO [01-01|14:25:27.003] Loaded JWT secret file                   path=/data/geth/jwtsecret crc32=0xe6d15549
+INFO [01-01|14:25:27.004] New local node record                    seq=1,798,811,692,456 id=4245fe20af93e868 ip=172.42.0.13 udp=0 tcp=30305
+INFO [01-01|14:25:27.004] HTTP server started                      endpoint=[::]:8545 auth=false prefix= cors=http://localhost:3002 vhosts=localhost,127.0.0.1
+INFO [01-01|14:25:27.004] Started P2P networking                   self="enode://2ea153bd66544f5f20f50c69c066fcca0be2f6997fb3a5337de7879cc94b98ef30e5a1b8953110f96a246c93f9c05562e1cf8a248599af876599c6d266fd69e4@172.42.0.13:30305?discport=0"
+INFO [01-01|14:25:27.004] WebSocket enabled                        url=ws://127.0.0.1:8551
+INFO [01-01|14:25:27.004] HTTP server started                      endpoint=127.0.0.1:8551 auth=true  prefix= cors=localhost             vhosts=localhost
+INFO [01-01|14:25:27.064] Unlocked account                         address=0xF51Ce59Af94d2059cfd02083fD727B3a19BEc138
+INFO [01-01|14:25:27.064] Transaction pool price threshold updated price=0
+INFO [01-01|14:25:27.064] Updated mining threads                   threads=0
+INFO [01-01|14:25:27.064] Transaction pool price threshold updated price=1,000,000,000
+INFO [01-01|14:25:27.066] Successfully sealed new block            number=239 sealhash=ab5f10..d0d81c hash=5f1cfe..86da37 elapsed=1.963ms
+WARN [01-01|14:25:27.067] Block sealing failed                     err="signed recently, must wait for others"
+WARN [01-01|14:25:31.068] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:32.605] Imported new chain segment               number=240 hash=2a78b2..0c1568 blocks=1 txs=1 mgas=0.049 elapsed="717.54µs"  mgasps=68.340 dirty=2.40KiB
+INFO [01-01|14:25:37.002] Imported new chain segment               number=241 hash=8b045e..93e1b7 blocks=1 txs=0 mgas=0.000 elapsed="214.312µs" mgasps=0.000  dirty=2.40KiB
+INFO [01-01|14:25:42.000] Successfully sealed new block            number=242 sealhash=f3d076..4f2718 hash=49b20f..9e7f65 elapsed=4.998s
+WARN [01-01|14:25:42.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [01-01|14:25:47.503] Imported new chain segment               number=243 hash=79e30a..bace3b blocks=1 txs=0 mgas=0.000 elapsed="421.423µs" mgasps=0.000  dirty=2.40KiB

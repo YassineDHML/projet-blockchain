@@ -1,0 +1,63 @@
+Réseau PoW (Ethash)
+
+=== Test 1 : Arrêt puis redémarrage du nœud Vérificateur ===
+[   1 s] État initial
+         universite    bloc 153   0x404b63ad8fc4  pairs 2  en attente 0  difficulté totale 299895790
+         ministere     bloc 153   0x404b63ad8fc4  pairs 2  en attente 0  difficulté totale 299895790
+         verificateur  bloc 153   0x404b63ad8fc4  pairs 2  en attente 0  difficulté totale 299895790
+[   1 s] $ docker stop diplomes-verificateur
+[  16 s] Diplôme émis pendant l'arrêt du Vérificateur
+[  67 s] Vérificateur arrêté, le réseau continue
+         universite    bloc 157   0xd9f2b18e61b6  pairs 1  en attente 0  difficulté totale 307537241
+         ministere     bloc 157   0xd9f2b18e61b6  pairs 1  en attente 0  difficulté totale 307537241
+         verificateur  arrêté
+[  70 s] $ docker start diplomes-verificateur
+[  81 s] Resynchronisé en 10.4 s après le redémarrage
+[  82 s] Vérificateur redémarré et resynchronisé
+         universite    bloc 158   0x17d03779ccd8  pairs 2  en attente 0  difficulté totale 309446437
+         ministere     bloc 158   0x17d03779ccd8  pairs 2  en attente 0  difficulté totale 309446437
+         verificateur  bloc 158   0x17d03779ccd8  pairs 2  en attente 0  difficulté totale 309446437
+[  82 s] Diplôme émis pendant l'arrêt, vu du Vérificateur : valide
+[  86 s] Aucune réorganisation
+
+=== Test 2 : Déconnexion temporaire du nœud Vérificateur ===
+[ 101 s] Diplôme émis, vu valide par le Vérificateur
+[ 101 s] $ docker network disconnect diplomes-p2p diplomes-verificateur
+[ 105 s] Diplôme révoqué sur le nœud Université pendant la déconnexion
+[ 138 s] Vérificateur isolé
+         universite    bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+         ministere     bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+         verificateur  bloc 160   0x6ce03045d8e2  pairs 0  en attente 0  difficulté totale 313264829
+[ 138 s] Blocs produits seul par le Vérificateur : 0
+[ 138 s] Statut du diplôme révoqué : revoque sur Université, valide sur Vérificateur
+[ 138 s] $ docker network connect --ip 172.42.0.13 diplomes-p2p diplomes-verificateur
+[ 138 s] Convergence 0.0 s après la reconnexion
+[ 139 s] Vérificateur reconnecté
+         universite    bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+         ministere     bloc 165   0x110d7d487a70  pairs 2  en attente 0  difficulté totale 322818266
+         verificateur  bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+[ 139 s] Statut du diplôme révoqué sur Vérificateur : revoque
+[ 139 s] Aucune réorganisation
+
+=== Test 3 : Partition : Université seule, Ministère et Vérificateur ensemble ===
+[ 140 s] Avant la partition
+         universite    bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+         ministere     bloc 165   0x110d7d487a70  pairs 2  en attente 0  difficulté totale 322818266
+         verificateur  bloc 165   0x110d7d487a70  pairs 1  en attente 0  difficulté totale 322818266
+[ 140 s] $ docker network disconnect diplomes-p2p diplomes-universite
+[ 140 s] Même nonce (222) : diplôme A envoyé à l'Université, diplôme B au Ministère ; transaction C, sans conflit, à l'Université
+[ 169 s] Pendant la partition
+         universite    bloc 167   0xbc254be33171  pairs 0  en attente 0  difficulté totale 326640386
+         ministere     bloc 171   0xa4bf2c2954d1  pairs 1  en attente 0  difficulté totale 334303295
+         verificateur  bloc 171   0xa4bf2c2954d1  pairs 1  en attente 0  difficulté totale 334303295
+[ 169 s] Côté Université : A inclus au bloc 166, C inclus au bloc 166
+[ 169 s] Diplôme A : valide sur Université, inconnu sur Vérificateur ; diplôme B : inconnu sur Université, valide sur Vérificateur
+[ 173 s] $ docker network connect --ip 172.42.0.11 diplomes-p2p diplomes-universite
+[ 177 s] Convergence 3.8 s après la reconnexion
+[ 178 s] Après la reconnexion
+         universite    bloc 172   0x9736e464ae1f  pairs 1  en attente 1  difficulté totale 336219958
+         ministere     bloc 172   0x9736e464ae1f  pairs 2  en attente 1  difficulté totale 336219958
+         verificateur  bloc 172   0x9736e464ae1f  pairs 1  en attente 1  difficulté totale 336219958
+[ 179 s] Diplôme A : inconnu ; diplôme B : valide (sur les deux côtés : inconnu, valide)
+[ 179 s] Transaction C : incluse au bloc 173 de la chaîne commune, elle était au bloc 166 de la branche abandonnée
+[ 179 s] Réorganisations : universite abandonne 2 bloc(s), en adopte 2 (ancêtre 165)

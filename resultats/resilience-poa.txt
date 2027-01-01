@@ -1,0 +1,87 @@
+Réseau PoA (Clique)
+
+=== Test 1 : Arrêt puis redémarrage du nœud Vérificateur ===
+[   1 s] État initial
+         universite    bloc 208   0x0180481e692e  pairs 2  en attente 0  difficulté totale 399
+         ministere     bloc 208   0x0180481e692e  pairs 2  en attente 0  difficulté totale 399
+         verificateur  bloc 208   0x0180481e692e  pairs 2  en attente 0  difficulté totale 399
+[   1 s] $ docker stop diplomes-verificateur
+[   6 s] Diplôme émis pendant l'arrêt du Vérificateur
+[  22 s] Vérificateur arrêté, le réseau continue
+         universite    bloc 213   0xa71984f0a58d  pairs 1  en attente 0  difficulté totale 407
+         ministere     bloc 213   0xa71984f0a58d  pairs 1  en attente 0  difficulté totale 407
+         verificateur  arrêté
+[  25 s] $ docker start diplomes-verificateur
+[  36 s] Resynchronisé en 10.9 s après le redémarrage
+[  37 s] Vérificateur redémarré et resynchronisé
+         universite    bloc 216   0xa53fe6451409  pairs 2  en attente 0  difficulté totale 411
+         ministere     bloc 216   0xa53fe6451409  pairs 2  en attente 0  difficulté totale 411
+         verificateur  bloc 216   0xa53fe6451409  pairs 2  en attente 0  difficulté totale 411
+[  37 s] Diplôme émis pendant l'arrêt, vu du Vérificateur : valide
+[  41 s] Aucune réorganisation
+
+=== Test 2 : Déconnexion temporaire du nœud Vérificateur ===
+[  46 s] Diplôme émis, vu valide par le Vérificateur
+[  46 s] $ docker network disconnect diplomes-p2p diplomes-verificateur
+[  51 s] Diplôme révoqué sur le nœud Université pendant la déconnexion
+[  68 s] Vérificateur isolé
+         universite    bloc 222   0x229c3ec58346  pairs 2  en attente 0  difficulté totale 421
+         ministere     bloc 222   0x229c3ec58346  pairs 2  en attente 0  difficulté totale 421
+         verificateur  bloc 218   0x5c71130de3ac  pairs 2  en attente 0  difficulté totale 415
+[  68 s] Blocs produits seul par le Vérificateur : 0
+[  68 s] Statut du diplôme révoqué : revoque sur Université, valide sur Vérificateur
+[  68 s] $ docker network connect --ip 172.42.0.13 diplomes-p2p diplomes-verificateur
+[  71 s] Convergence 3.4 s après la reconnexion
+[  72 s] Vérificateur reconnecté
+         universite    bloc 222   0x229c3ec58346  pairs 2  en attente 0  difficulté totale 421
+         ministere     bloc 222   0x229c3ec58346  pairs 2  en attente 0  difficulté totale 421
+         verificateur  bloc 222   0x229c3ec58346  pairs 2  en attente 0  difficulté totale 421
+[  72 s] Statut du diplôme révoqué sur Vérificateur : revoque
+[  72 s] Réorganisations : ministere abandonne 1 bloc(s), en adopte 1 (ancêtre 218)
+
+=== Test 3 : Partition : Université seule, Ministère et Vérificateur ensemble ===
+[  73 s] Avant la partition
+         universite    bloc 223   0xd7209252cf2d  pairs 2  en attente 0  difficulté totale 422
+         ministere     bloc 223   0xd7209252cf2d  pairs 2  en attente 0  difficulté totale 422
+         verificateur  bloc 223   0xd7209252cf2d  pairs 2  en attente 0  difficulté totale 422
+[  73 s] $ docker network disconnect diplomes-p2p diplomes-universite
+[  73 s] Même nonce (241) : diplôme A envoyé à l'Université, diplôme B au Ministère ; transaction C, sans conflit, à l'Université
+[ 101 s] Délai de 25 s dépassé : inclusion sur universite
+[ 102 s] Délai de 1 s dépassé : inclusion sur universite
+[ 103 s] Pendant la partition
+         universite    bloc 223   0xd7209252cf2d  pairs 0  en attente 2  difficulté totale 422
+         ministere     bloc 229   0x401398ee69f4  pairs 1  en attente 0  difficulté totale 430
+         verificateur  bloc 229   0x401398ee69f4  pairs 1  en attente 0  difficulté totale 430
+[ 103 s] Côté Université : A en attente, C en attente
+[ 103 s] Diplôme A : inconnu sur Université, inconnu sur Vérificateur ; diplôme B : inconnu sur Université, valide sur Vérificateur
+[ 106 s] $ docker network connect --ip 172.42.0.11 diplomes-p2p diplomes-universite
+[ 109 s] Convergence 2.1 s après la reconnexion
+[ 109 s] Après la reconnexion
+         universite    bloc 230   0x6b667137ff43  pairs 1  en attente 1  difficulté totale 432
+         ministere     bloc 230   0x6b667137ff43  pairs 2  en attente 1  difficulté totale 432
+         verificateur  bloc 230   0x6b667137ff43  pairs 1  en attente 1  difficulté totale 432
+[ 111 s] Diplôme A : inconnu ; diplôme B : valide (sur les deux côtés : inconnu, valide)
+[ 111 s] Transaction C : incluse au bloc 231 de la chaîne commune
+[ 111 s] Aucune réorganisation
+
+=== Test 4 : Arrêt de signataires Clique ===
+[ 117 s] $ docker stop diplomes-ministere
+[ 161 s] Deux signataires sur trois : intervalles de 5, 20, 5, 5, 5, 5 s
+[ 162 s] Ministère arrêté
+         universite    bloc 238   0x6859b439f925  pairs 1  en attente 0  difficulté totale 444
+         ministere     arrêté
+         verificateur  bloc 238   0x6859b439f925  pairs 1  en attente 0  difficulté totale 444
+[ 162 s] $ docker stop diplomes-verificateur
+[ 195 s] Un seul signataire sur trois
+         universite    bloc 238   0x6859b439f925  pairs 0  en attente 1  difficulté totale 444
+         ministere     arrêté
+         verificateur  arrêté
+[ 195 s] Blocs produits en 20 s avec un seul signataire : 0
+[ 198 s] $ docker start diplomes-ministere
+[ 208 s] Production rétablie avec deux signataires : transaction en attente incluse 10.2 s après le redémarrage du Ministère
+[ 208 s] $ docker start diplomes-verificateur
+[ 213 s] Trois signataires
+         universite    bloc 239   0x5f1cfef9dc44  pairs 2  en attente 1  difficulté totale 446
+         ministere     bloc 239   0x5f1cfef9dc44  pairs 1  en attente 1  difficulté totale 446
+         verificateur  bloc 239   0x5f1cfef9dc44  pairs 1  en attente 1  difficulté totale 446
+[ 213 s] Réorganisations : universite abandonne 1 bloc(s), en adopte 1 (ancêtre 232) ; universite abandonne 1 bloc(s), en adopte 1 (ancêtre 238) ; ministere abandonne 1 bloc(s), en adopte 1 (ancêtre 238) ; verificateur abandonne 1 bloc(s), en adopte 1 (ancêtre 231)

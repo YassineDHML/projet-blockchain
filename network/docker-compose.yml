@@ -52,6 +52,8 @@ services:
 networks:
   p2p:
     name: diplomes-p2p
+    # Sans passerelle : le port RPC publié dépend alors du seul réseau "rpc" et survit à une coupure P2P.
+    internal: true
     ipam: { config: [{ subnet: 172.42.0.0/24 }] }
   rpc:
     name: diplomes-rpc

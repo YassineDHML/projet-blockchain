@@ -1,0 +1,97 @@
+{
+  "consensus": "pow",
+  "conditions": {
+    "date": "2027-01-01T14:28:10.444Z",
+    "machine": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "coeursLogiques": 12,
+    "memoireGo": 31,
+    "systeme": "Windows_NT 10.0.19045, Docker 29.6.1",
+    "geth": "1.11.6-stable"
+  },
+  "mesures": [
+    {
+      "n": 1,
+      "individuel": {
+        "gas": 49037,
+        "parTransaction": {
+          "n": 1,
+          "moyenne": 49037,
+          "ecartType": 0,
+          "min": 49037,
+          "max": 49037
+        },
+        "duree": 14,
+        "blocs": 1
+      },
+      "lot": {
+        "gas": 94726,
+        "duree": 8.4,
+        "hashsParPreuve": 0
+      },
+      "rapport": 0.5
+    },
+    {
+      "n": 10,
+      "individuel": {
+        "gas": 490370,
+        "parTransaction": {
+          "n": 10,
+          "moyenne": 49037,
+          "ecartType": 0,
+          "min": 49037,
+          "max": 49037
+        },
+        "duree": 18.9,
+        "blocs": 1
+      },
+      "lot": {
+        "gas": 94738,
+        "duree": 3.8,
+        "hashsParPreuve": 4
+      },
+      "rapport": 5.2
+    },
+    {
+      "n": 50,
+      "individuel": {
+        "gas": 2451778,
+        "parTransaction": {
+          "n": 50,
+          "moyenne": 49035.56,
+          "ecartType": 3.939,
+          "min": 49025,
+          "max": 49037
+        },
+        "duree": 16.9,
+        "blocs": 1
+      },
+      "lot": {
+        "gas": 94738,
+        "duree": 3.4,
+        "hashsParPreuve": 6
+      },
+      "rapport": 25.9
+    },
+    {
+      "n": 100,
+      "individuel": {
+        "gas": 4903532,
+        "parTransaction": {
+          "n": 100,
+          "moyenne": 49035.32,
+          "ecartType": 4.519,
+          "min": 49013,
+          "max": 49037
+        },
+        "duree": 14.8,
+        "blocs": 2
+      },
+      "lot": {
+        "gas": 94750,
+        "duree": 3.5,
+        "hashsParPreuve": 7
+      },
+      "rapport": 51.8
+    }
+  ]
+}

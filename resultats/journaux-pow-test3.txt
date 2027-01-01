@@ -1,0 +1,75 @@
+== universite
+INFO [01-01|14:38:40.804] Submitted transaction                    hash=0x4fecbdaf679c7cc09dab6e9d581cce48404ca4c50794870027d19db8b35b4d32 from=0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe nonce=222 recipient=0xB5fc96357bB83599c2eaf18b165DFA1BFE6d7A3f value=0
+INFO [01-01|14:38:40.899] Setting new local account                address=0x90833375abA8a531ad3a0863aBd9B89d0bFfE38a
+INFO [01-01|14:38:40.899] Submitted transaction                    hash=0x30bd99d19807a4e44a5821bb8bb9946a5e1d47573487ca34bfaff5622a0f1a97 from=0x90833375abA8a531ad3a0863aBd9B89d0bFfE38a nonce=3   recipient=0x90833375abA8a531ad3a0863aBd9B89d0bFfE38a value=0
+INFO [01-01|14:38:45.838] Looking for peers                        peercount=1 tried=1 static=2
+INFO [01-01|14:39:04.792] Successfully sealed new block            number=166 sealhash=5dcdf2..97f909 hash=911552..6a7310 elapsed=23.465s
+INFO [01-01|14:39:04.792] "🔨 mined potential block"                number=166 hash=911552..6a7310
+INFO [01-01|14:39:05.603] Successfully sealed new block            number=167 sealhash=f163a6..0f2e29 hash=bc254b..022583 elapsed=810.186ms
+INFO [01-01|14:39:05.603] "🔨 mined potential block"                number=167 hash=bc254b..022583
+INFO [01-01|14:39:05.836] Looking for peers                        peercount=1 tried=0 static=2
+INFO [01-01|14:39:17.288] Looking for peers                        peercount=1 tried=0 static=2
+INFO [01-01|14:39:17.288] Block synchronisation started 
+INFO [01-01|14:39:17.288] Mining aborted due to sync 
+INFO [01-01|14:39:17.299] Chain reorg detected                     number=165 hash=110d7d..bd92b9 drop=2 dropfrom=bc254b..022583 add=2 addfrom=c07ee5..571e1c
+INFO [01-01|14:39:17.301] Imported new chain segment               number=172 hash=9736e4..451d6b blocks=7 txs=1  mgas=0.049 elapsed=7.482ms     mgasps=6.554   dirty=153.72KiB
+INFO [01-01|14:39:19.094] Successfully sealed new block            number=173 sealhash=1cf063..23164e hash=489cb0..a3ab6f elapsed=1.791s
+INFO [01-01|14:39:19.094] "😱 block lost"                           number=166 hash=911552..6a7310
+INFO [01-01|14:39:19.094] "🔨 mined potential block"                number=173 hash=489cb0..a3ab6f
+INFO [01-01|14:39:31.204] Successfully sealed new block            number=174 sealhash=7876a5..a732ae hash=973722..bdf35a elapsed=12.111s
+INFO [01-01|14:39:31.204] "😱 block lost"                           number=167 hash=bc254b..022583
+INFO [01-01|14:39:31.205] "🔨 mined potential block"                number=174 hash=973722..bdf35a
+INFO [01-01|14:39:32.697] Imported new chain segment               number=175 hash=93e255..2ea778 blocks=1 txs=0  mgas=0.000 elapsed=5.433ms     mgasps=0.000   dirty=155.76KiB
+INFO [01-01|14:39:40.835] Looking for peers                        peercount=1 tried=2 static=2
+INFO [01-01|14:39:44.845] Successfully sealed new block            number=176 sealhash=8e3b31..4738f4 hash=d8e2c1..970ef0 elapsed=12.148s
+INFO [01-01|14:39:44.845] "🔨 mined potential block"                number=176 hash=d8e2c1..970ef0
+INFO [01-01|14:39:46.273] Imported new chain segment               number=177 hash=dc80ca..1bd307 blocks=1 txs=0  mgas=0.000 elapsed=4.748ms     mgasps=0.000   dirty=156.96KiB
+INFO [01-01|14:39:46.975] Imported new chain segment               number=178 hash=cfe7f2..18a30d blocks=1 txs=0  mgas=0.000 elapsed=5.051ms     mgasps=0.000   dirty=157.56KiB
+INFO [01-01|14:39:48.756] Successfully sealed new block            number=179 sealhash=15a455..0a0228 hash=600b8c..91da4d elapsed=1.781s
+INFO [01-01|14:39:48.757] "🔨 mined potential block"                number=179 hash=600b8c..91da4d
+== ministere
+INFO [01-01|14:38:40.834] Setting new local account                address=0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe
+INFO [01-01|14:38:40.834] Submitted transaction                    hash=0x13232a40d1cf0789c804bbaad5bddd1fc00cc09a53dcb2a122ba178cdbbc1ff6 from=0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe nonce=222 recipient=0xB5fc96357bB83599c2eaf18b165DFA1BFE6d7A3f value=0
+INFO [01-01|14:38:43.075] Imported new chain segment               number=166 hash=6a7495..523e6c blocks=1 txs=1  mgas=0.049 elapsed=4.903ms     mgasps=10.001  dirty=146.01KiB
+INFO [01-01|14:38:49.403] Successfully sealed new block            number=167 sealhash=157095..d809bb hash=c07ee5..571e1c elapsed=6.327s
+INFO [01-01|14:38:49.403] "🔨 mined potential block"                number=167 hash=c07ee5..571e1c
+INFO [01-01|14:38:51.425] Imported new chain segment               number=168 hash=822a40..5297ef blocks=1 txs=0  mgas=0.000 elapsed=5.333ms     mgasps=0.000   dirty=147.45KiB
+INFO [01-01|14:38:53.933] Imported new chain segment               number=169 hash=a17371..f2ec41 blocks=1 txs=0  mgas=0.000 elapsed=4.951ms     mgasps=0.000   dirty=148.05KiB
+INFO [01-01|14:39:05.235] Imported new chain segment               number=170 hash=041448..2b5e83 blocks=1 txs=0  mgas=0.000 elapsed=5.769ms     mgasps=0.000   dirty=148.65KiB
+INFO [01-01|14:39:05.836] Looking for peers                        peercount=2 tried=1 static=2
+INFO [01-01|14:39:08.815] Imported new chain segment               number=171 hash=a4bf2c..dae439 blocks=1 txs=0  mgas=0.000 elapsed=4.329ms     mgasps=0.000   dirty=149.25KiB
+INFO [01-01|14:39:14.167] Successfully sealed new block            number=172 sealhash=9b65c8..43a837 hash=9736e4..451d6b elapsed=5.351s
+INFO [01-01|14:39:14.167] "🔨 mined potential block"                number=172 hash=9736e4..451d6b
+INFO [01-01|14:39:17.287] Looking for peers                        peercount=2 tried=0 static=2
+INFO [01-01|14:39:19.104] Imported new chain segment               number=173 hash=489cb0..a3ab6f blocks=1 txs=1  mgas=0.021 elapsed=4.770ms     mgasps=4.402   dirty=151.16KiB
+INFO [01-01|14:39:31.215] Imported new chain segment               number=174 hash=973722..bdf35a blocks=1 txs=0  mgas=0.000 elapsed=4.877ms     mgasps=0.000   dirty=151.76KiB
+INFO [01-01|14:39:32.691] Imported new chain segment               number=175 hash=93e255..2ea778 blocks=1 txs=0  mgas=0.000 elapsed=4.984ms     mgasps=0.000   dirty=152.36KiB
+INFO [01-01|14:39:40.964] Looking for peers                        peercount=2 tried=1 static=2
+INFO [01-01|14:39:44.856] Imported new chain segment               number=176 hash=d8e2c1..970ef0 blocks=1 txs=0  mgas=0.000 elapsed=5.086ms     mgasps=0.000   dirty=152.96KiB
+INFO [01-01|14:39:46.267] Imported new chain segment               number=177 hash=dc80ca..1bd307 blocks=1 txs=0  mgas=0.000 elapsed=4.522ms     mgasps=0.000   dirty=153.56KiB
+INFO [01-01|14:39:46.968] Imported new chain segment               number=178 hash=cfe7f2..18a30d blocks=1 txs=0  mgas=0.000 elapsed=4.634ms     mgasps=0.000   dirty=154.16KiB
+INFO [01-01|14:39:48.766] Imported new chain segment               number=179 hash=600b8c..91da4d blocks=1 txs=0  mgas=0.000 elapsed=4.685ms     mgasps=0.000   dirty=154.76KiB
+== verificateur
+INFO [01-01|14:38:43.065] Successfully sealed new block            number=166 sealhash=67861b..372f10 hash=6a7495..523e6c elapsed=527.382ms
+INFO [01-01|14:38:43.065] "🔨 mined potential block"                number=166 hash=6a7495..523e6c
+INFO [01-01|14:38:49.914] Imported new chain segment               number=167 hash=c07ee5..571e1c blocks=1 txs=0 mgas=0.000 elapsed=4.365ms     mgasps=0.000  dirty=18.95KiB
+INFO [01-01|14:38:51.413] Successfully sealed new block            number=168 sealhash=67a9fa..fee437 hash=822a40..5297ef elapsed=1.498s
+INFO [01-01|14:38:51.413] "🔨 mined potential block"                number=168 hash=822a40..5297ef
+INFO [01-01|14:38:53.923] Successfully sealed new block            number=169 sealhash=7adfc6..2f04e6 hash=a17371..f2ec41 elapsed=2.510s
+INFO [01-01|14:38:53.923] "🔨 mined potential block"                number=169 hash=a17371..f2ec41
+INFO [01-01|14:39:05.223] Successfully sealed new block            number=170 sealhash=443164..ac6cc4 hash=041448..2b5e83 elapsed=11.300s
+INFO [01-01|14:39:05.223] "🔨 mined potential block"                number=170 hash=041448..2b5e83
+INFO [01-01|14:39:08.805] Successfully sealed new block            number=171 sealhash=271627..4ee65e hash=a4bf2c..dae439 elapsed=3.581s
+INFO [01-01|14:39:08.805] "🔨 mined potential block"                number=171 hash=a4bf2c..dae439
+INFO [01-01|14:39:14.178] Imported new chain segment               number=172 hash=9736e4..451d6b blocks=1 txs=0 mgas=0.000 elapsed=5.681ms     mgasps=0.000  dirty=22.18KiB
+INFO [01-01|14:39:19.109] Imported new chain segment               number=173 hash=489cb0..a3ab6f blocks=1 txs=1 mgas=0.021 elapsed=4.854ms     mgasps=4.326  dirty=23.25KiB
+INFO [01-01|14:39:31.220] Imported new chain segment               number=174 hash=973722..bdf35a blocks=1 txs=0 mgas=0.000 elapsed=4.689ms     mgasps=0.000  dirty=23.85KiB
+INFO [01-01|14:39:32.680] Successfully sealed new block            number=175 sealhash=1cda18..bff835 hash=93e255..2ea778 elapsed=1.460s
+INFO [01-01|14:39:32.680] "🔨 mined potential block"                number=175 hash=93e255..2ea778
+INFO [01-01|14:39:40.837] Looking for peers                        peercount=2 tried=0 static=0
+INFO [01-01|14:39:44.861] Imported new chain segment               number=176 hash=d8e2c1..970ef0 blocks=1 txs=0 mgas=0.000 elapsed=4.642ms     mgasps=0.000  dirty=25.05KiB
+INFO [01-01|14:39:46.258] Successfully sealed new block            number=177 sealhash=dac859..c0015b hash=dc80ca..1bd307 elapsed=1.396s
+INFO [01-01|14:39:46.258] "🔨 mined potential block"                number=177 hash=dc80ca..1bd307
+INFO [01-01|14:39:46.958] Successfully sealed new block            number=178 sealhash=a1e44f..a375e8 hash=cfe7f2..18a30d elapsed=700.053ms
+INFO [01-01|14:39:46.958] "🔨 mined potential block"                number=178 hash=cfe7f2..18a30d
+INFO [01-01|14:39:48.772] Imported new chain segment               number=179 hash=600b8c..91da4d blocks=1 txs=0 mgas=0.000 elapsed=4.754ms     mgasps=0.000  dirty=26.85KiB

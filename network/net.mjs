@@ -28,9 +28,11 @@ function preparerDag() {
 
 async function status() {
   console.log(`Réseau ${RESEAUX[consensus].libelle}, chainId ${RESEAUX[consensus].chainId}`);
-  console.table((await Promise.all(NOEUDS.map(tete))).map(({ hash, mineur, difficulteTotale, ...t }) => ({ ...t, hash: hash?.slice(0, 20) })));
-  const { numero, hashs, identique } = await blocCommun();
-  console.log(`Bloc ${numero} ${identique ? "identique sur les trois nœuds" : "DIFFÉRENT selon les nœuds"} : ${[...new Set(hashs)].join(", ")}`);
+  const tetes = await Promise.all(NOEUDS.map(tete));
+  console.table(tetes.map(({ hash, arrete, ...t }) => (arrete ? { noeud: t.noeud, hash: "nœud arrêté" } : { ...t, hash: hash.slice(0, 18) })));
+  const actifs = NOEUDS.filter((_, i) => !tetes[i].arrete);
+  const { numero, hashs, identique } = await blocCommun(actifs);
+  console.log(identique ? `Bloc ${numero} identique sur ${actifs.length} nœuds : ${hashs[0]}` : `Bloc ${numero} DIFFÉRENT selon les nœuds :\n  ${hashs.map((h, i) => `${actifs[i].nom} ${h}`).join("\n  ")}`);
 }
 
 if (!consensus || !RESEAUX[consensus]) {

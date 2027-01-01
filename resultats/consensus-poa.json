@@ -1,0 +1,440 @@
+{
+  "consensus": "PoA (Clique)",
+  "conditions": {
+    "date": "2027-01-01T14:18:24.575Z",
+    "machine": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "coeursLogiques": 12,
+    "memoireGo": 31,
+    "systeme": "Windows_NT 10.0.19045, Docker 29.6.1",
+    "geth": "1.11.6-stable",
+    "periodeClique": 5
+  },
+  "tempsDeBloc": {
+    "n": 77,
+    "moyenne": 5,
+    "ecartType": 0,
+    "min": 5,
+    "max": 5
+  },
+  "difficulte": {
+    "n": 78,
+    "moyenne": 2,
+    "ecartType": 0,
+    "min": 2,
+    "max": 2
+  },
+  "delaiConfirmation": {
+    "universite": {
+      "n": 30,
+      "moyenne": 3.803,
+      "ecartType": 1.483,
+      "min": 1.06,
+      "max": 6.004
+    },
+    "verificateur": {
+      "n": 30,
+      "moyenne": 3.803,
+      "ecartType": 1.483,
+      "min": 1.061,
+      "max": 6.004
+    }
+  },
+  "cpu": {
+    "universite": {
+      "n": 20,
+      "moyenne": 0.104,
+      "ecartType": 0.1,
+      "min": 0,
+      "max": 0.33
+    },
+    "ministere": {
+      "n": 20,
+      "moyenne": 0.106,
+      "ecartType": 0.132,
+      "min": 0,
+      "max": 0.46
+    },
+    "verificateur": {
+      "n": 20,
+      "moyenne": 0.107,
+      "ecartType": 0.133,
+      "min": 0,
+      "max": 0.49
+    }
+  },
+  "fenetre": {
+    "premierBloc": 90,
+    "dernierBloc": 167
+  },
+  "producteurs": {
+    "0x1ecc9cc1da6c26ef945e10ad0f618f5d30defa13": 21,
+    "0x60dd215ea62a2ad5a5dfdf50142c62ae5b5a95e8": 22,
+    "0xf51ce59af94d2059cfd02083fd727b3a19bec138": 21
+  },
+  "oncles": 0,
+  "brut": {
+    "intervalles": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "transactions": [
+      {
+        "hash": "0x02d66796e04d3771d8211ba2668bc4f91782a6c59933ca281f37e8026d970279",
+        "bloc": 156,
+        "delaiUniversite": 5.096513100000004,
+        "delaiVerificateur": 5.096186600000001
+      },
+      {
+        "hash": "0xf80f725e7106be3fafc156fa4605a413e26661259aec0d561a810dad252a86b8",
+        "bloc": 156,
+        "delaiUniversite": 3.071293800000007,
+        "delaiVerificateur": 3.0709573000000017
+      },
+      {
+        "hash": "0xea171b450d097d19efa310061e04def9c3be8937d43b31ff3aeafc7aa89799f1",
+        "bloc": 156,
+        "delaiUniversite": 1.0596235000000016,
+        "delaiVerificateur": 1.0610147999999973
+      },
+      {
+        "hash": "0xade4b69014190abd73cb11f6901b53026c89c37efadc891c3f519bc0aa051fa6",
+        "bloc": 157,
+        "delaiUniversite": 4.034502800000002,
+        "delaiVerificateur": 4.0341711
+      },
+      {
+        "hash": "0x3d744f017e18b219fccf859855a5998d7731c6fb5bffd3ab1841e664908b3e76",
+        "bloc": 157,
+        "delaiUniversite": 2.0321585999999954,
+        "delaiVerificateur": 2.0322237999999997
+      },
+      {
+        "hash": "0x7f1ee29f02421073e5ea25186f7787e9726e73852261cc7e8cf65cee149ad4ab",
+        "bloc": 158,
+        "delaiUniversite": 5.014181300000004,
+        "delaiVerificateur": 5.014092900000003
+      },
+      {
+        "hash": "0xec5e31b3f3b23256562a5ffede691689c8f4266f418be782b9c31aa8be33d40f",
+        "bloc": 158,
+        "delaiUniversite": 3.0336902999999946,
+        "delaiVerificateur": 3.0337641000000004
+      },
+      {
+        "hash": "0x116e4345ae95f8e46c207f711b903e56e530dce20a76d956d04109b21e95b9cf",
+        "bloc": 159,
+        "delaiUniversite": 6.004165999999997,
+        "delaiVerificateur": 6.004078499999996
+      },
+      {
+        "hash": "0x224d1f2b9109da8aba490adb317adcf0bbc634343b0680b74152791a888771c6",
+        "bloc": 159,
+        "delaiUniversite": 4.004044399999999,
+        "delaiVerificateur": 4.004023000000001
+      },
+      {
+        "hash": "0xfd4098088859743d601b64408df91a3658d7984ea4521483f7bd8e8519751752",
+        "bloc": 159,
+        "delaiUniversite": 2.0034182999999977,
+        "delaiVerificateur": 2.003626400000001
+      },
+      {
+        "hash": "0xec5e58e3c6781174a93683aacdd9d30bc32761dc6e3a42c1edbec47bc38da427",
+        "bloc": 160,
+        "delaiUniversite": 5.00992029999999,
+        "delaiVerificateur": 5.0099542
+      },
+      {
+        "hash": "0x8a10df5299cc18d7f21519ee236167c3c57bc8616c6b381a5f7d7a3443830a85",
+        "bloc": 160,
+        "delaiUniversite": 3.0202458999999946,
+        "delaiVerificateur": 3.0202017999999953
+      },
+      {
+        "hash": "0x02214dcfcbcf9a8a2f429fe08a74b2c593780e4e24e37f3b274f84a4bf8b2f5a",
+        "bloc": 161,
+        "delaiUniversite": 5.996969600000004,
+        "delaiVerificateur": 5.996924399999997
+      },
+      {
+        "hash": "0x0d1007ac7419317347f61a98378f26bc6f8235a5692085cb22e8ea060ee5f168",
+        "bloc": 161,
+        "delaiUniversite": 4.023424400000003,
+        "delaiVerificateur": 3.9607998000000078
+      },
+      {
+        "hash": "0xa8d65bd6e0777a4d100e7be6a4e57fcc9a5b7f9042da774307e88ed075d631ba",
+        "bloc": 161,
+        "delaiUniversite": 1.984799899999998,
+        "delaiVerificateur": 1.9848234999999985
+      },
+      {
+        "hash": "0x3217ae33f823c05f5f9053b364040903b90ed45deb92208840d3af10696b0199",
+        "bloc": 162,
+        "delaiUniversite": 4.945569499999998,
+        "delaiVerificateur": 4.945755299999989
+      },
+      {
+        "hash": "0x3eb2255b84624b2a674ac76ffe5288f566d285562dd6fd40f1def44201604175",
+        "bloc": 162,
+        "delaiUniversite": 2.962690100000007,
+        "delaiVerificateur": 2.9626474000000016
+      },
+      {
+        "hash": "0xe592d70843aca5f9ce4e2b36797d2b6055576d9b15c03ac921a8ca3c3234c314",
+        "bloc": 163,
+        "delaiUniversite": 5.966853400000007,
+        "delaiVerificateur": 5.966915200000003
+      },
+      {
+        "hash": "0xe4e7de13fe008895ff24364fff5d1b324ed27ef0b609c97b70e3e02d1d312065",
+        "bloc": 163,
+        "delaiUniversite": 3.9570146999999998,
+        "delaiVerificateur": 3.956989999999991
+      },
+      {
+        "hash": "0xa06b8f673f4683ba413b1c454af09d364460e559ca647362777f60a47fc036e5",
+        "bloc": 163,
+        "delaiUniversite": 1.92281259999999,
+        "delaiVerificateur": 1.9228582000000023
+      },
+      {
+        "hash": "0x99b23aed5c99064ca14f43d0d40d2e03d63c1828a9383ebdac06264c6d78dd10",
+        "bloc": 164,
+        "delaiUniversite": 4.886274699999994,
+        "delaiVerificateur": 4.886704899999997
+      },
+      {
+        "hash": "0xbd3865a5f4d2823c7217326086ca8bf81e95942d209a82960c33e9fdff18ca96",
+        "bloc": 164,
+        "delaiUniversite": 2.893396200000003,
+        "delaiVerificateur": 2.8937993000000133
+      },
+      {
+        "hash": "0x781bc1ac1487543245b6a91cc5f91023371014bd0903ee581fb312507c07854e",
+        "bloc": 165,
+        "delaiUniversite": 5.924190000000002,
+        "delaiVerificateur": 5.924213199999999
+      },
+      {
+        "hash": "0x7a9b8dd3e35e7fb8c32e5b6d66206b44bf9200285283889b556bbea734c0481c",
+        "bloc": 165,
+        "delaiUniversite": 3.885121699999989,
+        "delaiVerificateur": 3.9464532999999937
+      },
+      {
+        "hash": "0xc800b51c031e2f917fab64ba526d2c53c00d7fcbe2533857377a799930050ddf",
+        "bloc": 165,
+        "delaiUniversite": 1.9082786999999952,
+        "delaiVerificateur": 1.9084823000000033
+      },
+      {
+        "hash": "0x8c7b88057ff28c74651cc3654b96181d87df27c55bb4bf440f7873248c6299da",
+        "bloc": 166,
+        "delaiUniversite": 4.898506199999989,
+        "delaiVerificateur": 4.898568799999993
+      },
+      {
+        "hash": "0x998c7597a3a091afee9b459ea0c73bdeb839afff160e75a1759eec9392b6931e",
+        "bloc": 166,
+        "delaiUniversite": 2.90327429999999,
+        "delaiVerificateur": 2.9033880999999964
+      },
+      {
+        "hash": "0xb952f47415b432cf16799ded002547b01e09db6b995396bde37035079f9f4847",
+        "bloc": 167,
+        "delaiUniversite": 5.881066099999996,
+        "delaiVerificateur": 5.88110609999999
+      },
+      {
+        "hash": "0x4892dc20b0e2ef43df95002798726b2e56b07a7cc33a669ded5ff452269f95bf",
+        "bloc": 167,
+        "delaiUniversite": 3.8901354999999893,
+        "delaiVerificateur": 3.8900506999999926
+      },
+      {
+        "hash": "0x9bae8a669347567740721ebd5a5b455b04ffdee9ebac70190521c809661d5e0c",
+        "bloc": 167,
+        "delaiUniversite": 1.8622691999999952,
+        "delaiVerificateur": 1.8623368999999947
+      }
+    ],
+    "cpu": [
+      {
+        "universite": 0.08,
+        "ministere": 0.04,
+        "verificateur": 0.12
+      },
+      {
+        "universite": 0,
+        "ministere": 0.03,
+        "verificateur": 0
+      },
+      {
+        "universite": 0.26,
+        "ministere": 0.36,
+        "verificateur": 0.29
+      },
+      {
+        "universite": 0.06,
+        "ministere": 0.01,
+        "verificateur": 0.07
+      },
+      {
+        "universite": 0.02,
+        "ministere": 0.05,
+        "verificateur": 0.03
+      },
+      {
+        "universite": 0.1,
+        "ministere": 0.04,
+        "verificateur": 0.01
+      },
+      {
+        "universite": 0.06,
+        "ministere": 0.01,
+        "verificateur": 0.02
+      },
+      {
+        "universite": 0.25,
+        "ministere": 0.46,
+        "verificateur": 0.49
+      },
+      {
+        "universite": 0.09,
+        "ministere": 0.13,
+        "verificateur": 0.12
+      },
+      {
+        "universite": 0.05,
+        "ministere": 0.03,
+        "verificateur": 0.02
+      },
+      {
+        "universite": 0.11,
+        "ministere": 0.07,
+        "verificateur": 0.07
+      },
+      {
+        "universite": 0,
+        "ministere": 0,
+        "verificateur": 0
+      },
+      {
+        "universite": 0.31,
+        "ministere": 0.28,
+        "verificateur": 0.24
+      },
+      {
+        "universite": 0.07,
+        "ministere": 0.05,
+        "verificateur": 0.06
+      },
+      {
+        "universite": 0.04,
+        "ministere": 0.04,
+        "verificateur": 0.03
+      },
+      {
+        "universite": 0.09,
+        "ministere": 0.08,
+        "verificateur": 0.06
+      },
+      {
+        "universite": 0.04,
+        "ministere": 0.05,
+        "verificateur": 0.06
+      },
+      {
+        "universite": 0.33,
+        "ministere": 0.3,
+        "verificateur": 0.36
+      },
+      {
+        "universite": 0.05,
+        "ministere": 0.04,
+        "verificateur": 0.04
+      },
+      {
+        "universite": 0.06,
+        "ministere": 0.05,
+        "verificateur": 0.05
+      }
+    ]
+  }
+}

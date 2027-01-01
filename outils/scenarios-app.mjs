@@ -161,7 +161,7 @@ try {
     await photo(intrus, "app-compte-non-autorise");
   });
   await scenario(`le recruteur n'envoie que des lectures (${[...methodes].join(", ")})`, () => {
-    for (const m of methodes) assert.ok(["eth_call", "eth_getBlockByNumber", "eth_chainId", "eth_blockNumber"].includes(m), m);
+    for (const m of methodes) assert.ok(["eth_call", "eth_getBlockByNumber", "eth_chainId", "eth_blockNumber", "net_peerCount"].includes(m), m);
     assert.ok(methodes.has("eth_call"));
   });
   await scenario("les keystores ne sont pas servis par l'application", async () => {

@@ -1,5 +1,5 @@
 // Fonctions communes de pilotage du réseau : Docker, console Geth et état des nœuds.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { JsonRpcProvider } from "ethers";
 
@@ -60,16 +60,14 @@ export async function attendrePairs(nombre = NOEUDS.length - 1, noeuds = NOEUDS,
   throw new Error("Connexion des pairs incomplète");
 }
 
-/** Tête de chaîne d'un nœud, transactions en attente comprises. */
+/** Tête de chaîne d'un nœud. Les transactions en attente sont lues dans txpool, accessible seulement par IPC. */
 export async function tete(noeud) {
   try {
-    const [bloc, pairs, attente] = await Promise.all([
-      rpc(noeud, "eth_getBlockByNumber", ["latest", false]),
-      rpc(noeud, "net_peerCount"),
-      rpc(noeud, "eth_getBlockTransactionCountByNumber", ["pending"]),
-    ]);
-    return { noeud: noeud.nom, numero: Number(bloc.number), hash: bloc.hash, mineur: bloc.miner, difficulteTotale: Number(bloc.totalDifficulty), pairs: Number(pairs), txEnAttente: Number(attente) };
-  } catch {
+    const [bloc, pairs] = await Promise.all([rpc(noeud, "eth_getBlockByNumber", ["latest", false]), rpc(noeud, "net_peerCount")]);
+    return { noeud: noeud.nom, numero: Number(bloc.number), difficulteTotale: Number(bloc.totalDifficulty), pairs: Number(pairs), txEnAttente: Number(console_(noeud, "txpool.status.pending")), hash: bloc.hash };
+  } catch (erreur) {
+    // Seul un conteneur réellement arrêté est noté comme tel ; un RPC muet reste une erreur.
+    if (docker("inspect", "-f", "{{.State.Running}}", noeud.conteneur) === "true") throw erreur;
     return { noeud: noeud.nom, arrete: true };
   }
 }
@@ -80,6 +78,16 @@ export async function blocCommun(noeuds = NOEUDS) {
   const hashs = await Promise.all(noeuds.map((n) => rpc(n, "eth_getBlockByNumber", ["0x" + numero.toString(16), false]).then((b) => b.hash)));
   return { numero, hashs, identique: new Set(hashs).size === 1 };
 }
+
+/** Journaux d'un nœud depuis une date. Geth écrit sur la sortie d'erreur. */
+export function journaux(noeud, depuis) {
+  const r = spawnSync("docker", ["logs", "--since", depuis.toISOString(), noeud.conteneur], { encoding: "utf8", maxBuffer: 2 ** 27 });
+  return r.stdout + r.stderr;
+}
+/** Réorganisations signalées par Geth : blocs abandonnés (drop) et blocs adoptés (add). */
+export const reorganisations = (noeud, depuis) =>
+  [...journaux(noeud, depuis).matchAll(/Chain reorg detected\s+number=(\S+).*?drop=(\d+).*?add=(\d+)/g)]
+    .map(([, ancetre, abandonnes, adoptes]) => ({ noeud: noeud.nom, ancetre: Number(ancetre.replaceAll(",", "")), abandonnes: Number(abandonnes), adoptes: Number(adoptes) }));
 
 export function consensusActif() {
   try {

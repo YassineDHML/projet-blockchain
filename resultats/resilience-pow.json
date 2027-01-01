@@ -1,0 +1,379 @@
+{
+  "consensus": "PoW (Ethash)",
+  "conditions": {
+    "date": "2027-01-01T14:39:26.011Z",
+    "machine": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "coeursLogiques": 12,
+    "memoireGo": 31,
+    "systeme": "Windows_NT 10.0.19045, Docker 29.6.1",
+    "geth": "1.11.6-stable"
+  },
+  "tests": [
+    {
+      "numero": 1,
+      "nom": "Arrêt puis redémarrage du nœud Vérificateur",
+      "debut": "2027-01-01T14:36:20.598Z",
+      "etapes": [
+        {
+          "t": "   1 s",
+          "observation": "État initial",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 153,
+              "difficulteTotale": 299895790,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x404b63ad8fc46a385e76f99a927c00108aede8be406155bf1d313a1e55bcd26c"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 153,
+              "difficulteTotale": 299895790,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x404b63ad8fc46a385e76f99a927c00108aede8be406155bf1d313a1e55bcd26c"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 153,
+              "difficulteTotale": 299895790,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x404b63ad8fc46a385e76f99a927c00108aede8be406155bf1d313a1e55bcd26c"
+            }
+          ]
+        },
+        {
+          "t": "   1 s",
+          "commande": "docker stop diplomes-verificateur"
+        },
+        {
+          "t": "  16 s",
+          "note": "Diplôme émis pendant l'arrêt du Vérificateur"
+        },
+        {
+          "t": "  67 s",
+          "observation": "Vérificateur arrêté, le réseau continue",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 157,
+              "difficulteTotale": 307537241,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0xd9f2b18e61b671d7dd91a589c23c29b23dbf04f4dc2fb7d4a9dec21ad341889d"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 157,
+              "difficulteTotale": 307537241,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0xd9f2b18e61b671d7dd91a589c23c29b23dbf04f4dc2fb7d4a9dec21ad341889d"
+            },
+            {
+              "noeud": "verificateur",
+              "arrete": true
+            }
+          ]
+        },
+        {
+          "t": "  70 s",
+          "commande": "docker start diplomes-verificateur"
+        },
+        {
+          "t": "  81 s",
+          "note": "Resynchronisé en 10.4 s après le redémarrage",
+          "duree": 10.414
+        },
+        {
+          "t": "  82 s",
+          "observation": "Vérificateur redémarré et resynchronisé",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 158,
+              "difficulteTotale": 309446437,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x17d03779ccd8ffa5fea583d5634fd259e0d70a9dbf91ccb88089cd4d2f67b5dc"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 158,
+              "difficulteTotale": 309446437,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x17d03779ccd8ffa5fea583d5634fd259e0d70a9dbf91ccb88089cd4d2f67b5dc"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 158,
+              "difficulteTotale": 309446437,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x17d03779ccd8ffa5fea583d5634fd259e0d70a9dbf91ccb88089cd4d2f67b5dc"
+            }
+          ]
+        },
+        {
+          "t": "  82 s",
+          "note": "Diplôme émis pendant l'arrêt, vu du Vérificateur : valide"
+        },
+        {
+          "t": "  86 s",
+          "note": "Aucune réorganisation",
+          "reorganisations": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nom": "Déconnexion temporaire du nœud Vérificateur",
+      "debut": "2027-01-01T14:37:46.477Z",
+      "etapes": [
+        {
+          "t": " 101 s",
+          "note": "Diplôme émis, vu valide par le Vérificateur"
+        },
+        {
+          "t": " 101 s",
+          "commande": "docker network disconnect diplomes-p2p diplomes-verificateur"
+        },
+        {
+          "t": " 105 s",
+          "note": "Diplôme révoqué sur le nœud Université pendant la déconnexion"
+        },
+        {
+          "t": " 138 s",
+          "observation": "Vérificateur isolé",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 160,
+              "difficulteTotale": 313264829,
+              "pairs": 0,
+              "txEnAttente": 0,
+              "hash": "0x6ce03045d8e27d6192a74f972d1f13020f93e7737cb78ee870509b8e82d0ac82"
+            }
+          ]
+        },
+        {
+          "t": " 138 s",
+          "note": "Blocs produits seul par le Vérificateur : 0"
+        },
+        {
+          "t": " 138 s",
+          "note": "Statut du diplôme révoqué : revoque sur Université, valide sur Vérificateur"
+        },
+        {
+          "t": " 138 s",
+          "commande": "docker network connect --ip 172.42.0.13 diplomes-p2p diplomes-verificateur"
+        },
+        {
+          "t": " 138 s",
+          "note": "Convergence 0.0 s après la reconnexion",
+          "duree": 0.018
+        },
+        {
+          "t": " 139 s",
+          "observation": "Vérificateur reconnecté",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            }
+          ]
+        },
+        {
+          "t": " 139 s",
+          "note": "Statut du diplôme révoqué sur Vérificateur : revoque"
+        },
+        {
+          "t": " 139 s",
+          "note": "Aucune réorganisation",
+          "reorganisations": []
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nom": "Partition : Université seule, Ministère et Vérificateur ensemble",
+      "debut": "2027-01-01T14:38:39.609Z",
+      "etapes": [
+        {
+          "t": " 140 s",
+          "observation": "Avant la partition",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 2,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 165,
+              "difficulteTotale": 322818266,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0x110d7d487a709ce8d734063fff33ae7d7453e678fbc95ad6a6a2dfab03bd92b9"
+            }
+          ]
+        },
+        {
+          "t": " 140 s",
+          "commande": "docker network disconnect diplomes-p2p diplomes-universite"
+        },
+        {
+          "t": " 140 s",
+          "note": "Même nonce (222) : diplôme A envoyé à l'Université, diplôme B au Ministère ; transaction C, sans conflit, à l'Université"
+        },
+        {
+          "t": " 169 s",
+          "observation": "Pendant la partition",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 167,
+              "difficulteTotale": 326640386,
+              "pairs": 0,
+              "txEnAttente": 0,
+              "hash": "0xbc254be331719b2674fbf5f9e489851377c1fef9ca0108465ca0ba7f4c022583"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 171,
+              "difficulteTotale": 334303295,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0xa4bf2c2954d1a2b5aa7ef2982ac8986f714178b1f955c61ca46e8187d6dae439"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 171,
+              "difficulteTotale": 334303295,
+              "pairs": 1,
+              "txEnAttente": 0,
+              "hash": "0xa4bf2c2954d1a2b5aa7ef2982ac8986f714178b1f955c61ca46e8187d6dae439"
+            }
+          ]
+        },
+        {
+          "t": " 169 s",
+          "note": "Côté Université : A inclus au bloc 166, C inclus au bloc 166"
+        },
+        {
+          "t": " 169 s",
+          "note": "Diplôme A : valide sur Université, inconnu sur Vérificateur ; diplôme B : inconnu sur Université, valide sur Vérificateur"
+        },
+        {
+          "t": " 173 s",
+          "commande": "docker network connect --ip 172.42.0.11 diplomes-p2p diplomes-universite"
+        },
+        {
+          "t": " 177 s",
+          "note": "Convergence 3.8 s après la reconnexion",
+          "duree": 3.815
+        },
+        {
+          "t": " 178 s",
+          "observation": "Après la reconnexion",
+          "noeuds": [
+            {
+              "noeud": "universite",
+              "numero": 172,
+              "difficulteTotale": 336219958,
+              "pairs": 1,
+              "txEnAttente": 1,
+              "hash": "0x9736e464ae1f0083af657478d355a1bb8f7e222491ce7d1e02fe9002c6451d6b"
+            },
+            {
+              "noeud": "ministere",
+              "numero": 172,
+              "difficulteTotale": 336219958,
+              "pairs": 2,
+              "txEnAttente": 1,
+              "hash": "0x9736e464ae1f0083af657478d355a1bb8f7e222491ce7d1e02fe9002c6451d6b"
+            },
+            {
+              "noeud": "verificateur",
+              "numero": 172,
+              "difficulteTotale": 336219958,
+              "pairs": 1,
+              "txEnAttente": 1,
+              "hash": "0x9736e464ae1f0083af657478d355a1bb8f7e222491ce7d1e02fe9002c6451d6b"
+            }
+          ]
+        },
+        {
+          "t": " 179 s",
+          "note": "Diplôme A : inconnu ; diplôme B : valide (sur les deux côtés : inconnu, valide)"
+        },
+        {
+          "t": " 179 s",
+          "note": "Transaction C : incluse au bloc 173 de la chaîne commune, elle était au bloc 166 de la branche abandonnée"
+        },
+        {
+          "t": " 179 s",
+          "note": "Réorganisations : universite abandonne 2 bloc(s), en adopte 2 (ancêtre 165)",
+          "reorganisations": [
+            {
+              "noeud": "universite",
+              "ancetre": 165,
+              "abandonnes": 2,
+              "adoptes": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
