@@ -1,0 +1,65 @@
+# Réseau privé à trois nœuds Geth 1.11.6. Lancé par network/net.mjs, qui fixe CONSENSUS et CHAIN_ID.
+# Deux réseaux Docker distincts : "p2p" relie les nœuds entre eux, "rpc" expose l'API HTTP à l'hôte.
+# On peut ainsi couper un nœud de ses pairs tout en continuant à l'interroger.
+x-noeud: &noeud
+  image: ethereum/client-go:v1.11.6
+  entrypoint: ["/bin/sh", "/config/start-node.sh"]
+  stop_grace_period: 30s
+
+services:
+  universite:
+    <<: *noeud
+    container_name: diplomes-universite
+    environment:
+      CONSENSUS: ${CONSENSUS}
+      CHAIN_ID: ${CHAIN_ID}
+      NOEUD: universite
+      P2P_IP: 172.42.0.11
+      P2P_PORT: 30303
+      CORS: http://localhost:3001
+    ports: ["127.0.0.1:8042:8545"]
+    networks: { p2p: { ipv4_address: 172.42.0.11 }, rpc: {} }
+    volumes: [".:/config:ro", "universite:/data", "dag:/dag"]
+
+  ministere:
+    <<: *noeud
+    container_name: diplomes-ministere
+    environment:
+      CONSENSUS: ${CONSENSUS}
+      CHAIN_ID: ${CHAIN_ID}
+      NOEUD: ministere
+      P2P_IP: 172.42.0.12
+      P2P_PORT: 30304
+      CORS: ""
+    ports: ["127.0.0.1:8043:8545"]
+    networks: { p2p: { ipv4_address: 172.42.0.12 }, rpc: {} }
+    volumes: [".:/config:ro", "ministere:/data", "dag:/dag"]
+
+  verificateur:
+    <<: *noeud
+    container_name: diplomes-verificateur
+    environment:
+      CONSENSUS: ${CONSENSUS}
+      CHAIN_ID: ${CHAIN_ID}
+      NOEUD: verificateur
+      P2P_IP: 172.42.0.13
+      P2P_PORT: 30305
+      CORS: http://localhost:3002
+    ports: ["127.0.0.1:8044:8545"]
+    networks: { p2p: { ipv4_address: 172.42.0.13 }, rpc: {} }
+    volumes: [".:/config:ro", "verificateur:/data", "dag:/dag"]
+
+networks:
+  p2p:
+    name: diplomes-p2p
+    ipam: { config: [{ subnet: 172.42.0.0/24 }] }
+  rpc:
+    name: diplomes-rpc
+
+volumes:
+  universite:
+  ministere:
+  verificateur:
+  dag:
+    name: diplomes-dag
+    external: true

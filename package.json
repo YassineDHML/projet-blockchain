@@ -1,0 +1,27 @@
+{
+  "name": "registre-diplomes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intégrité et authenticité des diplômes sur une blockchain privée Ethereum (PoW et PoA Clique)",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "6.1.2",
+    "@openzeppelin/contracts": "5.6.1",
+    "@openzeppelin/merkle-tree": "1.0.8",
+    "hardhat": "2.30.0",
+    "playwright-core": "1.66.1"
+  },
+  "dependencies": {
+    "ethers": "6.18.0",
+    "pdf-lib": "1.17.1"
+  },
+  "scripts": {
+    "net:pow": "node network/net.mjs up pow",
+    "net:poa": "node network/net.mjs up poa",
+    "net:status": "node network/net.mjs status",
+    "net:preuve": "node network/preuve-synchro.mjs",
+    "net:down": "node network/net.mjs down"
+  }
+}

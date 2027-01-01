@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,booktabs,tabularx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Note bibliographique\\\large La vérification des diplômes par blockchain}
+\author{Projet Blockchain -- GL5, INSAT}
+\date{Semaine 1}
+\begin{document}
+\maketitle
+
+\section{Pourquoi une blockchain pour les diplômes ?}
+Vérifier un diplôme revient à répondre à trois questions : le document a-t-il été modifié, qui l'a délivré, et est-il toujours valable ? Une signature numérique répond aux deux premières, mais la troisième oblige à interroger un service tenu par l'émetteur. Une blockchain apporte un registre horodaté, répliqué chez plusieurs acteurs, qu'un recruteur peut consulter sans dépendre de la disponibilité de l'université.
+
+Deux revues systématiques situent le domaine. Alammary et al.~\cite{alammary} classent les applications de la blockchain à l'éducation, leurs bénéfices et les obstacles à leur adoption. Rustemi et al.~\cite{rustemi} se concentrent sur la vérification des certificats académiques ; ils y voient un moyen de rendre la vérification plus rapide et moins dépendante d'une autorité centrale, tout en notant que les travaux restent en phase de développement.
+
+\section{Blockcerts}
+Blockcerts~\cite{blockcerts} est un standard ouvert, accompagné de bibliothèques et d'applications libres, pour émettre et vérifier des certificats ancrés sur une blockchain. Lancé en 2016 sur Bitcoin, il a été étendu à Ethereum. Les certificats d'une promotion sont regroupés dans un arbre de Merkle et \textbf{une seule transaction} porte la racine ; chaque diplômé conserve sa preuve. La vérification recalcule l'empreinte, suit la preuve jusqu'à la racine, puis contrôle la signature de l'émetteur, l'expiration et la révocation.
+
+Deux limites nous intéressent directement :
+\begin{itemize}
+  \item \textbf{La révocation reste en partie centralisée.} Pour les certificats de type Open Badges, elle passe par une liste publiée à une adresse HTTP : si ce serveur est indisponible, le statut ne peut plus être contrôlé.
+  \item \textbf{L'identité de l'émetteur n'est pas garantie.} La FAQ précise qu'il n'existe pas de registre des émetteurs. Baldi et al.~\cite{baldi} montrent que les étapes de vérification sont de ce fait exposées à une attaque par usurpation.
+\end{itemize}
+
+\section{EBSI}
+L'\emph{European Blockchain Services Infrastructure}~\cite{ebsi} répond précisément à la question de l'identité. Elle ne place sur la blockchain que des \textbf{registres de confiance} : les identifiants décentralisés et clés publiques (\emph{DID Registry}), les accréditations des émetteurs (\emph{Issuers Registry}) et les schémas de données (\emph{Schemas Registry}). Le diplôme est une attestation signée, conservée par son titulaire dans un portefeuille, qui peut n'en divulguer qu'une partie. Le vérificateur contrôle la signature, le schéma, le statut de l'émetteur et la révocation.
+
+Le modèle est plus complet que le nôtre, mais il suppose une gestion des identités (SSI/DID) explicitement hors du périmètre du projet. Nous en retenons un principe : \emph{un organisme de contrôle accrédite les établissements autorisés à émettre}. C'est le rôle \texttt{ADMIN}, confié ici au ministère.
+
+\section{Travaux scientifiques}
+\textbf{EduCTX}~\cite{eductx} propose une plateforme de crédits universitaires inspirée du système ECTS. Les établissements sont les pairs du réseau et les crédits sont des jetons. Le prototype repose sur la plateforme Ark. L'article montre l'intérêt d'un réseau tenu par les établissements eux-mêmes, mais traite des crédits plutôt que du document délivré.
+
+\textbf{CredenceLedger}~\cite{credenceledger} est l'approche la plus proche de la nôtre : une blockchain \emph{à permissions} qui ne stocke que des preuves compactes des attestations, vérifiables par des tiers.
+
+\textbf{Saramago et al.}~\cite{saramago} modélisent le diplôme comme un ensemble d'attestations organisées en arbre et réparties sur plusieurs smart contracts. L'objectif est la transparence de l'émetteur : détecter les \og usines à diplômes \fg{} et rendre visibles les pratiques de l'établissement. Le coût est un système nettement plus complexe qu'un registre d'empreintes.
+
+\section{Consensus dans une blockchain privée}
+Notre choix entre PoW et PoA s'appuie sur deux analyses de la preuve d'autorité. De Angelis et al.~\cite{deangelis} étudient Aura et Clique sous l'angle du théorème CAP ; ils concluent que la PoA, déployée sur Internet en présence de nœuds byzantins, n'offre pas de garanties de cohérence suffisantes lorsque l'intégrité des données est essentielle, et que PBFT convient mieux malgré un coût en performance. Ekparinya et al.~\cite{clones} vont plus loin avec l'\emph{attaque des clones} : un seul signataire malveillant, en dupliquant sa clé sur deux instances reliées à des groupes différents, peut provoquer une double dépense. Ces résultats guident nos tests de partition de la semaine~4.
+
+\section{Synthèse et positionnement}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Sur la blockchain & Révocation & Identité de l'émetteur \\
+\midrule
+Blockcerts & Racine de Merkle du lot & Liste HTTP ou convention sur les sorties de transaction & Clé publique liée par l'émetteur \\
+EBSI & Registres de confiance & Cadre de révocation EBSI & Registre d'émetteurs accrédités \\
+EduCTX & Jetons de crédits & -- & Établissements pairs du réseau \\
+CredenceLedger & Preuves compactes & -- & Blockchain à permissions \\
+\textbf{Notre projet} & Empreinte ou racine de Merkle & \textbf{Dans le contrat, par empreinte} & Rôle \texttt{ISSUER} accordé par \texttt{ADMIN} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Nous reprenons l'ancrage par racine de Merkle de Blockcerts et l'accréditation des émetteurs d'EBSI, sous une forme simplifiée. Notre apport pratique est d'inscrire \textbf{la révocation dans le même registre que l'émission}, y compris pour un diplôme émis par lot : le recruteur obtient une réponse complète de son propre nœud, même si l'université est hors ligne.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
