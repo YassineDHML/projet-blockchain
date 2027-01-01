@@ -1,0 +1,87 @@
+\chapter{Architecture et choix techniques}
+
+\section{Vue d'ensemble}
+Le réseau compte trois nœuds, chacun tenu par un acteur différent. Chaque nœud détient une copie complète de la chaîne, donc du registre.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,
+  bloc/.style={draw=gris,rounded corners=3pt,align=center,minimum height=1.25cm,text width=3.9cm,fill=white},
+  app/.style={bloc,draw=bleu,thick},
+  fleche/.style={-{Stealth},thick,bleu}]
+  \node[bloc] (u) {\textbf{Nœud Université}\\{\footnotesize producteur de blocs}\\{\footnotesize P2P 30303}};
+  \node[bloc,right=0.8cm of u] (m) {\textbf{Nœud Ministère}\\{\footnotesize producteur de blocs}\\{\footnotesize P2P 30304}};
+  \node[bloc,right=0.8cm of m] (v) {\textbf{Nœud Vérificateur}\\{\footnotesize producteur de blocs}\\{\footnotesize P2P 30305}};
+  \node[app,above=1.5cm of u] (s) {\textbf{Scolarité}\\{\footnotesize PDF $\rightarrow$ SHA-256 $\rightarrow$}\\{\footnotesize transaction signée}};
+  \node[app,above=1.5cm of m] (a) {\textbf{Administrateur}\\{\footnotesize déploiement du contrat,}\\{\footnotesize gestion des rôles}};
+  \node[app,above=1.5cm of v] (r) {\textbf{Recruteur}\\{\footnotesize PDF $\rightarrow$ SHA-256 $\rightarrow$}\\{\footnotesize \texttt{eth\_call}}};
+  \node[draw=bleu,thick,rounded corners=3pt,fill=bleu!8,below=0.9cm of m,minimum height=1.1cm,text width=13.2cm,align=center] (c) {\textbf{Smart contract \texttt{CertificateRegistry}, répliqué sur chaque nœud}\\{\footnotesize empreintes, racines de Merkle, révocations}};
+  \draw[fleche] (s) -- node[right,font=\footnotesize,text=black]{RPC 8042} (u);
+  \draw[fleche] (a) -- node[right,font=\footnotesize,text=black]{RPC 8043} (m);
+  \draw[fleche] (r) -- node[right,font=\footnotesize,text=black]{RPC 8044} (v);
+  \draw[thick,gris] (u) -- (m) (m) -- (v);
+  \draw[thick,gris] (u.south) ++(-0.9,0) |- ++(0,-0.35) -| ([xshift=0.9cm]v.south);
+  \foreach \n in {u,m,v} \draw[dashed,gris] (\n.south) -- (\n.south |- c.north);
+  \begin{scope}[on background layer]
+    \node[fill=fond,draw=fond!70!gris,rounded corners=4pt,fit=(u)(v)(c),inner sep=8pt] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Architecture de la solution. Les trois nœuds sont reliés deux à deux.}
+\label{fig:archi}
+\end{figure}
+
+Le schéma de l'énoncé relie les nœuds en chaîne (Université--Ministère--Vérificateur). Nous les relions \textbf{deux à deux} : avec une chaîne, l'arrêt du Ministère suffirait à isoler les deux autres.
+
+\section{Parcours d'un diplôme}
+\begin{enumerate}
+  \item \textbf{Émission.} La scolarité sélectionne le PDF. Le navigateur calcule son empreinte, signe la transaction localement et l'envoie au nœud Université.
+  \item \textbf{Consensus.} La transaction est incluse dans un bloc et propagée aux trois nœuds.
+  \item \textbf{Remise.} Le diplômé reçoit son PDF et, s'il a été émis avec une promotion, son fichier de preuve JSON.
+  \item \textbf{Vérification.} Le recruteur ouvre le PDF reçu dans la page de vérification. L'empreinte est recalculée, puis comparée au registre par lecture du nœud Vérificateur, sans compte ni transaction.
+\end{enumerate}
+
+\section{Données publiées}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+Sur la blockchain & Hors blockchain \\\midrule
+Empreinte SHA-256 ou racine de Merkle & Document PDF \\
+Adresse de l'émetteur, date, année de promotion & Nom, spécialité, mention, numéro d'inscription \\
+Identifiant et taille du lot & Fichier de preuve du diplômé \\
+Motif administratif de révocation & Dossier justifiant la révocation \\\bottomrule
+\end{tabularx}
+\caption{Répartition des données}
+\end{table}
+
+Une empreinte n'est pas une anonymisation parfaite. Si le contenu d'un diplôme est prévisible (modèle connu, nom et date devinables), il suffit d'essayer toutes les combinaisons pour retrouver à qui appartient une empreinte. Nos diplômes portent donc un \textbf{code de contrôle aléatoire de 128 bits}, qui rend cette recherche impraticable.
+
+\section{Choix techniques}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\caption{Choix techniques et justification}\label{tab:choix}\\
+\toprule Élément & Choix & Justification \\\midrule\endfirsthead
+\toprule Élément & Choix & Justification \\\midrule\endhead
+\bottomrule\endfoot
+Client Ethereum & Geth 1.11.6 & Compatible avec Ethash et avec Clique : une seule version pour comparer les deux consensus. \\
+Exécution des nœuds & Conteneurs Docker & Environnement identique sur toute machine, mesure de CPU par nœud, coupures réseau réelles pour les tests de résilience. \\
+Connexion des nœuds & \texttt{admin.addPeer} & Geth 1.11.6 ignore \texttt{static-nodes.json} (section~\ref{sec:connexion}). \\
+Contrat & Solidity 0.8.28, OpenZeppelin 5.6.1 & Bibliothèques auditées pour les rôles et les preuves de Merkle. \\
+Cible de compilation & \texttt{evmVersion: "paris"} & Les deux réseaux refusent l'instruction \texttt{PUSH0}~\cite{eip3855}. \\
+Tests & Hardhat 2 & Réseau local instantané, vérification des événements et des erreurs du contrat. \\
+Application & HTML et JavaScript, ethers.js 6 & Voir ci-dessous. \\
+\end{longtable}
+
+\paragraph{Pourquoi HTML/JavaScript plutôt que Python ?} Trois raisons :
+\begin{itemize}
+  \item le calcul SHA-256 et la signature ont lieu \textbf{dans le navigateur} : ni le PDF ni la clé privée ne transitent par un serveur, ce qu'une application Python côté serveur ne permettrait pas ;
+  \item le recruteur n'a rien à installer ;
+  \item le même code JavaScript (empreintes, arbre de Merkle, vérification) est utilisé par les pages web, les scripts et les tests, ce qui exclut une divergence de convention.
+\end{itemize}
+
+\section{Séparation des comptes}\label{sec:comptes}
+Clique exige que le compte signataire soit \emph{déverrouillé} sur le nœud pour sceller les blocs. Toute personne ayant accès au port RPC peut alors faire signer des transactions à ce compte avec \texttt{eth\_sendTransaction}. Si ce compte portait aussi le rôle \texttt{ISSUER}, atteindre le port 8042 suffirait à émettre de faux diplômes.
+
+Nous séparons donc trois types de comptes :
+\begin{itemize}
+  \item les \textbf{comptes producteurs de blocs}, présents sur les nœuds, sans aucun rôle dans le contrat ;
+  \item le \textbf{compte émetteur} (\texttt{ISSUER}) de l'université, dont la clé chiffrée n'est jamais placée sur un nœud ;
+  \item le \textbf{compte administrateur} (\texttt{ADMIN}), tenu par le ministère, qui déploie le contrat et gère les rôles.
+\end{itemize}
+Nous l'avons vérifié : demander au nœud Université de signer pour le compte émetteur échoue avec \texttt{unknown account}.

@@ -1,0 +1,73 @@
+\chapter{Reproductibilité}
+\section{Commandes}
+Prérequis : Docker et Node.js 22 ou plus. Geth 1.11.6 est téléchargé sous forme d'image. Le fichier \texttt{README.md} détaille chaque commande.
+
+\begin{lstlisting}[language=bash,caption={De l'installation aux mesures}]
+npm install
+npm test                               # 19 tests du contrat
+
+npm run net:poa                        # ou net:pow ; un seul réseau à la fois
+npm run net:preuve                     # pairs, numéro et hash de bloc des trois nœuds
+npm run deploy:poa
+
+node scripts/generer-diplomes.mjs 12 exemples/diplomes
+node scripts/emettre.mjs lot exemples/diplomes --lot GL-2026-B
+
+npm run app:delivrance                 # http://localhost:3001
+npm run app:verification               # http://localhost:3002
+npm run scenarios                      # scénarios 1 à 6 dans Chrome
+
+node experiences/consensus.mjs         # temps de bloc, confirmation, CPU
+node experiences/gas.mjs               # 1, 10, 50 et 100 diplômes
+node experiences/resilience.mjs        # arrêt, déconnexion, partition
+\end{lstlisting}
+
+Ce rapport se compile avec \texttt{sh rapport/compiler.sh}, sans installation locale de \LaTeX, ou en important le dossier \texttt{rapport/} dans Overleaf.
+
+\section{Comptes de test}
+Les clés de ces comptes sont publiques et réservées à la démonstration.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}\toprule
+Compte & Adresse & Usage \\\midrule
+\texttt{admin} & \texttt{0x90833375abA8a531ad3a0863aBd9B89d0bFfE38a} & Rôle \texttt{ADMIN} \\
+\texttt{issuer} & \texttt{0xe40d5573593790493Fc1A84EBd7df3bfc7beFBAe} & Rôle \texttt{ISSUER} \\
+\texttt{intrus} & \texttt{0x061b7b4771F81fE3c6fc860FaD6dfDCb2540053b} & Aucun rôle \\\bottomrule
+\end{tabularx}
+\caption{Comptes de test financés dans le genesis}
+\end{table}
+
+\section{Contenu du dépôt}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Dossier & Contenu \\\midrule
+\texttt{network/} & genesis, comptes de test, démarrage et connexion des nœuds \\
+\texttt{contracts/}, \texttt{test/} & contrat Solidity et tests Hardhat \\
+\texttt{scripts/}, \texttt{lib/} & déploiement, émission, arbre de Merkle, vérification \\
+\texttt{app/} & pages de délivrance et de vérification \\
+\texttt{exemples/} & 12 diplômes fictifs et leurs fichiers de preuve \\
+\texttt{experiences/}, \texttt{resultats/} & scripts de mesure et données brutes de ce rapport \\
+\texttt{docs/} & note bibliographique et comptes rendus hebdomadaires \\
+\texttt{rapport/} & source \LaTeX, captures et données des graphiques \\\bottomrule
+\end{tabularx}
+\caption{Organisation du dépôt Git}
+\end{table}
+
+\section{Genesis du réseau PoA}
+\begin{lstlisting}[caption={\texttt{network/poa/genesis.json} (abrégé)}]
+{
+  "config": {
+    "chainId": 43,
+    "homesteadBlock": 0, ... "berlinBlock": 0, "londonBlock": 0,
+    "clique": { "period": 5, "epoch": 30000 }
+  },
+  "difficulty": "0x1",
+  "extradata": "0x" + 32 octets nuls
+             + 1ecc9cc1da6c26ef945e10ad0f618f5d30defa13
+             + 60dd215ea62a2ad5a5dfdf50142c62ae5b5a95e8
+             + f51ce59af94d2059cfd02083fd727b3a19bec138
+             + 65 octets nuls,
+  "gasLimit": "0x01c9c380",
+  "alloc": { "<admin>": ..., "<issuer>": ..., "<intrus>": ... }
+}
+\end{lstlisting}

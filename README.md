@@ -103,13 +103,29 @@ pour régénérer des preuves à la bonne adresse.
 
 Test de bout en bout (Chrome installé, profil temporaire) : `npm run scenarios` déroule les scénarios 1 à 6 de l'énoncé.
 
-## Mesures
+## Mesures et tests de résilience
+
+Le réseau à mesurer doit être démarré et le contrat déployé.
 
 ```
-node experiences/consensus.mjs --tx 30 --blocs 100   # temps de bloc, confirmation, CPU du réseau actif
+node experiences/consensus.mjs      # temps de bloc, délai de confirmation, CPU (en PoW : --pas 10000)
+node experiences/gas.mjs            # 1, 10, 50 et 100 diplômes : individuel contre racine de Merkle
+node experiences/resilience.mjs     # arrêt, déconnexion, partition, arrêt de signataires (Clique)
+node experiences/resilience.mjs --tests 3   # un seul test
+sh experiences/serie.sh pow         # les trois à la suite (pow ou poa)
+node experiences/exporter-rapport.mjs       # met à jour les tableaux et graphiques du rapport
 ```
 
-Les résultats bruts sont dans `resultats/`.
+Les scripts de résilience coupent réellement les nœuds (`docker stop`, `docker network disconnect`) et les remettent en service.
+S'ils sont interrompus en cours de route, `node network/net.mjs down pow` puis `up pow` rétablit le réseau.
+Les données brutes sont dans `resultats/`, dont les journaux d'observation `resilience-pow.txt` et `resilience-poa.txt`.
+
+| Scénario de l'énoncé | Commande |
+|---|---|
+| 1 à 6 | `npm run scenarios` |
+| 7. Arrêt, redémarrage, resynchronisation | `node experiences/resilience.mjs --tests 1` |
+| 8. Partition, reconnexion, réorganisation | `node experiences/resilience.mjs --tests 3` |
+| Alerte de nœud isolé | `node outils/isolement-app.mjs` |
 
 ## Organisation du dépôt
 
@@ -126,4 +142,12 @@ Les résultats bruts sont dans `resultats/`.
 | `rapport/` | rapport LaTeX, bibliographie et captures |
 | `outils/` | scénarios dans le navigateur, capture de console (Windows) |
 
-Les documents LaTeX se compilent sans installation locale : `sh rapport/compiler.sh docs/note-bibliographique.tex`.
+## Rapport
+
+```
+sh rapport/compiler.sh                                  # rapport/rapport.pdf
+sh rapport/compiler.sh docs/note-bibliographique.tex    # note bibliographique
+```
+
+La compilation se fait dans un conteneur, sans installation de LaTeX. Le dossier `rapport/` se suffit à lui-même et s'importe aussi dans Overleaf.
+Les noms des membres du groupe sont à compléter en tête de `rapport/rapport.tex`.

@@ -1,0 +1,19 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Un diplôme au format PDF se falsifie en quelques minutes, et le vérifier oblige à contacter l'établissement. Ce projet étudie une alternative : inscrire l'\textbf{empreinte} de chaque diplôme dans un registre partagé entre une université, un ministère et un vérificateur, sans jamais publier le document.
+
+Nous avons construit un réseau Ethereum privé à trois nœuds (Geth 1.11.6) en deux configurations, preuve de travail (PoW) et preuve d'autorité (PoA Clique), un smart contract \texttt{CertificateRegistry}, et deux pages web : l'une pour émettre et révoquer, l'autre pour vérifier. Les huit scénarios de validation de l'énoncé ont été exécutés sur les deux réseaux.
+
+\paragraph{Résultats principaux.}
+\begin{itemize}
+  \item \textbf{Coût.} Émettre 100 diplômes un par un consomme 4,9 millions de gas ; les regrouper sous une racine de Merkle en consomme 95\,000, soit 52 fois moins. Le lot est rentable dès deux diplômes.
+  \item \textbf{Consensus.} Clique produit un bloc toutes les 5\,s avec 0,1\,\% de CPU par nœud. Le PoW occupe un cœur par nœud et ses blocs arrivent après $9{,}9 \pm 10{,}9$\,s. Nous retenons PoA.
+  \item \textbf{Résilience.} Le réseau survit à l'arrêt d'un nœud sur trois et se resynchronise seul. Lors d'une partition en PoW, un diplôme confirmé du côté isolé disparaît à la reconnexion ; en PoA, ce côté se fige et n'annonce rien à tort.
+  \item \textbf{Point de vigilance.} Un nœud isolé continue de déclarer valide un diplôme révoqué. L'application signale donc l'isolement de son nœud.
+  \item \textbf{Sécurité.} La cryptographie protège bien le document. Le risque principal se déplace vers la clé de l'émetteur et les personnes qui l'utilisent.
+\end{itemize}
+
+\paragraph{Conclusion.} La solution est techniquement faisable. Elle se justifie pour un consortium d'établissements qui ne veulent pas dépendre d'un acteur unique, avec PoA et au moins cinq signataires ; pas pour une université isolée, qu'une signature électronique servirait aussi bien.
+
+\clearpage

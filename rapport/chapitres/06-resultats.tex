@@ -1,0 +1,240 @@
+\chapter{Résultats expérimentaux}
+
+\section{Conditions de mesure}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Machine & AMD Ryzen 5 7535HS (6 cœurs, 12 threads), 31 Go de mémoire, Windows 10 \\
+Exécution & Docker 29.6.1, trois conteneurs sur la même machine, 15 Go alloués \\
+Client & Geth 1.11.6-stable, un seul réseau actif à la fois \\
+PoW & difficulté du genesis \texttt{0x200000} (2\,097\,152), un thread de minage par nœud \\
+PoA & Clique, période 5\,s, trois signataires \\\bottomrule
+\end{tabularx}
+\caption{Conditions expérimentales}\label{tab:conditions}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Temps de bloc} : écart entre les horodatages de blocs successifs, sur une fenêtre continue.
+  \item \textbf{Délai de confirmation} : durée entre l'envoi d'une transaction au nœud Université et l'apparition de son reçu. Les 30 transactions partent à intervalle fixe, sans lien avec les blocs : 10\,s en PoW et 2\,s en PoA, pour qu'elles se répartissent sur un nombre suffisant de blocs.
+  \item \textbf{CPU} : 20 relevés de \texttt{docker stats} par nœud, sans aucune requête de notre part pendant ce temps. 100\,\% correspond à un cœur logique.
+\end{itemize}
+Les valeurs sont données sous la forme moyenne $\pm$ écart-type. La mesure commence après trois blocs, une fois le DAG chargé en mémoire. D'autres conteneurs, étrangers au projet, consommaient environ un quart de cœur pendant les essais.
+
+\section{Comparaison PoW et PoA}\label{sec:consensus}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{PoW (Ethash)} & \multicolumn{2}{c}{PoA (Clique)} \\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Mesure & résultat & $n$ & résultat & $n$ \\\midrule
+\input{donnees/tableau-consensus}
+\end{tabular}
+\caption{Consensus : temps de bloc, confirmation et charge CPU}\label{tab:consensus}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.95\linewidth,height=6.2cm,xlabel={Rang du bloc dans la fenêtre de mesure},ylabel={Intervalle (s)},
+  ymin=0,xmin=0,enlarge x limits={upper,value=.02},axis lines=left,ymajorgrids,grid style={gris!20},tick style={gris!60},axis line style={gris!60},
+  legend style={draw=none,at={(.99,.98)},anchor=north east,font=\small},label style={font=\small},tick label style={font=\small}]
+\addplot[graphbleu,line width=1pt,mark=*,mark size=1.3pt] table[x=rang,y=intervalle]{donnees/consensus-pow-intervalles.dat};
+\addplot[graphorange,line width=1.6pt] table[x=rang,y=intervalle]{donnees/consensus-poa-intervalles.dat};
+\legend{PoW,PoA Clique}
+\end{axis}
+\end{tikzpicture}
+\caption{Intervalle entre deux blocs successifs}\label{fig:intervalles}
+\end{figure}
+
+\paragraph{Temps de bloc.} Clique scelle un bloc toutes les 5\,s exactement. En PoW, l'écart-type est du même ordre que la moyenne : chaque tirage de hash est indépendant des précédents, et les intervalles suivent une loi proche de l'exponentielle. La moitié des blocs arrive en moins de 7\,s, mais l'un d'eux s'est fait attendre 52\,s (figure~\ref{fig:intervalles}). Une première série de 60 blocs donnait $9{,}4 \pm 8{,}0$\,s, ce qui est cohérent. La moyenne dépasse les 7\,s visées : le débit effectif n'est que de 200\,kH/s environ, contre 290 lors du premier essai.
+
+\paragraph{Confirmation.} La comparaison directe (8,6 contre 3,8\,s) reflète en partie la difficulté choisie. Rapportés au temps de bloc, les délais moyens sont proches : 0,9 bloc en PoW et 0,8 en PoA. \textbf{La vraie différence est la prévisibilité} : en Clique, aucune transaction n'a dépassé 6,0\,s ; en PoW, la plus lente a demandé 29\,s. Les délais relevés sur les nœuds Université et Vérificateur sont en moyenne égaux à 10\,ms près : sur une même machine, la propagation est trop rapide pour notre sondage, effectué toutes les 50\,ms.
+
+\paragraph{CPU.} Chaque mineur occupe en permanence un cœur complet, même sans transaction. En Clique la charge est de l'ordre de 0,1\,\%, soit près de mille fois moins. Pour des organismes identifiés, cette dépense n'apporte aucune garantie utile.
+
+\paragraph{Forks.} Aucun bloc oncle n'a été observé dans la fenêtre de mesure. Ce n'est pas généralisable : entre sites distants, une propagation plus lente en produirait.
+
+\section{Coût en gas}\label{sec:gas}
+Nous émettons $N$ diplômes de deux façons : $N$ transactions \texttt{issueCertificate}, ou une seule transaction \texttt{issueBatch} portant la racine de Merkle. Les valeurs sont celles des reçus de transaction.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrccr@{}}\toprule
+ & \multicolumn{2}{c}{Gas total} & & \multicolumn{2}{c}{Durée PoW / PoA (s)} & Hashs \\\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+$N$ & individuel & lot & Rapport & individuel & lot & par preuve \\\midrule
+\input{donnees/tableau-gas}
+\end{tabular}
+\caption{Gas consommé : $N$ émissions individuelles contre une racine de Merkle}\label{tab:gas}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=6.4cm,xlabel={Nombre de diplômes $N$},ylabel={Gas total (millions)},
+  xmin=0,xmax=100,ymin=0,ymax=5.4,enlarge x limits={upper,value=.16},axis lines=left,ymajorgrids,grid style={gris!20},tick style={gris!60},axis line style={gris!60},
+  xtick={1,10,50,100},legend style={draw=none,at={(.03,.97)},anchor=north west,font=\small},label style={font=\small},tick label style={font=\small},clip=false]
+\addplot[graphbleu,line width=1.5pt,mark=*,mark size=2.4pt] table[x=n,y expr=\thisrow{individuel}/1e6]{donnees/gas-poa.dat} node[pos=1,right,text=black,font=\small]{4,90 M};
+\addplot[graphorange,line width=1.5pt,mark=*,mark size=2.4pt] table[x=n,y expr=\thisrow{lot}/1e6]{donnees/gas-poa.dat} node[pos=1,above,text=black,font=\small]{0,09 M};
+\legend{Émission individuelle,Lot (racine de Merkle)}
+\end{axis}
+\end{tikzpicture}
+\caption{Gas total selon la taille de la promotion}\label{fig:gas}
+\end{figure}
+
+\paragraph{Un coût constant.} Le lot coûte environ 94\,700 gas quelle que soit sa taille, alors que l'émission individuelle croît linéairement à 49\,037 gas par diplôme. Le lot est rentable \textbf{dès deux diplômes} ($2 \times 49\,037 = 98\,074$). Pour 100 diplômes, il divise le coût par 52.
+
+Pour un seul diplôme, le lot coûte presque deux fois plus : il occupe davantage d'emplacements de stockage (racine, émetteur, date, promotion et taille).
+
+\paragraph{Le consensus n'a pas d'influence.} Le gas mesure l'exécution de l'EVM. Les écarts de quelques unités entre deux séries viennent du nombre d'octets nuls dans les empreintes, moins chers à transmettre.
+
+\paragraph{Ce que le lot déplace hors de la chaîne.} Chaque diplômé doit conserver sa preuve, longue de 7 hashs pour 100 diplômes et de $\lceil\log_2 N\rceil$ au plus en général. La révocation, elle, reste individuelle.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Opération & Gas moyen \\\midrule
+Déploiement du contrat & 1\,212\,006 \\
+\texttt{issueCertificate} & 49\,037 \\
+\texttt{issueBatch} & 94\,613 \\
+\texttt{revokeCertificate} & 75\,592 \\
+\texttt{revokeBatchCertificate} & 79\,107 \\
+\texttt{grantRole} & 51\,507 \\
+\texttt{revokeRole} & 29\,498 \\
+\texttt{verifyCertificate}, \texttt{verifyBatchCertificate} & 0 (lecture locale) \\\bottomrule
+\end{tabular}
+\caption{Coût de chaque opération (\texttt{hardhat-gas-reporter} ; déploiement mesuré sur les réseaux)}
+\end{table}
+
+Sur nos réseaux privés le gas n'a pas de prix. Il reste une mesure utile de la place occupée dans les blocs : avec une limite de 30 millions de gas, un bloc contient environ 600 émissions individuelles.
+
+\section{Résilience}\label{sec:resilience}
+\subsection{Protocole}
+Un script exécute les mêmes tests sur les deux réseaux et relève, pour chaque nœud, le numéro et le hash du dernier bloc, le nombre de pairs, les transactions en attente et la difficulté totale. Les coupures sont réelles :
+\begin{itemize}
+  \item \textbf{arrêt d'un nœud} : \texttt{docker stop} puis \texttt{docker start} ;
+  \item \textbf{perte de liaison} : \texttt{docker network disconnect} sur le réseau P2P seul. L'interface RPC passe par un autre réseau, ce qui permet d'interroger le nœud pendant son isolement.
+\end{itemize}
+
+\subsection{Test 1 : arrêt puis redémarrage}
+Le Vérificateur est arrêté, un diplôme est émis, trois blocs passent, puis le nœud redémarre.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & PoW & PoA Clique \\\midrule
+Blocs Université / Vérificateur à l'arrêt & 157 / arrêté & 213 / arrêté \\
+Resynchronisation après \texttt{docker start} & 10,4\,s & 10,9\,s \\
+Bloc commun après redémarrage & 158 (\texttt{0x17d03779}) & 216 (\texttt{0xa53fe645}) \\
+Diplôme émis pendant l'arrêt, vu du Vérificateur & valide & valide \\
+Réorganisation & aucune & aucune \\\bottomrule
+\end{tabular}
+\caption{Arrêt puis redémarrage du nœud Vérificateur}\label{tab:test1}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.76\linewidth]{poa-arret}\\[6pt]
+\includegraphics[width=.76\linewidth]{poa-redemarrage}
+\caption{Vérificateur arrêté (haut), puis redémarré et resynchronisé (bas), réseau PoA}\label{fig:arret}
+\end{figure}
+
+\paragraph{Interprétation.} Les deux autres nœuds continuent de produire des blocs et aucune émission n'est perdue. Au redémarrage, le nœud relit sa base locale et ne télécharge que les blocs manquants. L'essentiel du délai correspond au démarrage de Geth et à la reconnexion des pairs, pas au transfert.
+
+\subsection{Test 2 : déconnexion temporaire}
+Un diplôme est émis et vu valide partout. Le Vérificateur est ensuite coupé de ses pairs, puis l'université révoque le diplôme.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Pendant l'isolement & PoW & PoA Clique \\\midrule
+Blocs Université / Vérificateur & 165 / 160 & 222 / 218 \\
+Statut sur le nœud Université & révoqué & révoqué \\
+\textbf{Statut sur le nœud Vérificateur} & \textbf{valide} & \textbf{valide} \\
+Pairs affichés par le Vérificateur (durée de la coupure) & 0 (37\,s) & 2 (22\,s) \\\midrule
+Après la reconnexion & & \\\midrule
+Convergence & $<1$\,s & 3,4\,s \\
+Statut sur le nœud Vérificateur & révoqué & révoqué \\\bottomrule
+\end{tabular}
+\caption{Déconnexion temporaire du nœud Vérificateur}\label{tab:test2}
+\end{table}
+
+\paragraph{Interprétation.} C'est le résultat le plus important pour l'usage visé. \textbf{Un nœud isolé continue de répondre, avec des données périmées} : le recruteur voit \og valide \fg{} un diplôme révoqué. Rien ne le signale d'emblée : 22\,s après la coupure, Geth affichait encore ses deux pairs.
+
+Nous avons ajouté une alerte à la page de vérification, puis contrôlé son effet sur un nœud réellement isolé. Elle repose sur deux indices, car aucun ne suffit seul :
+\begin{itemize}
+  \item \textbf{l'âge du dernier bloc} : en PoA, la chaîne d'un nœud isolé se fige ; en PoW, il peut continuer à miner seul et paraître à jour ;
+  \item \textbf{le nombre de pairs} : il tombe à zéro dans les deux cas, mais avec retard.
+\end{itemize}
+L'alerte est apparue 32\,s après la coupure en PoW et 30\,s en PoA (figure~\ref{fig:isole}). Il reste donc une fenêtre d'une demi-minute environ sans avertissement.
+
+\capture{0.56}{app-noeud-isole-pow}{Nœud Vérificateur isolé : la page déclare valide un diplôme révoqué ailleurs, mais affiche l'alerte en haut}{fig:isole}
+
+\subsection{Test 3 : partition du réseau}
+L'Université est isolée ; le Ministère et le Vérificateur restent ensemble. Pour provoquer un conflit, le compte émetteur signe \textbf{deux diplômes différents avec le même nonce} : A est envoyé à l'Université, B au Ministère. Une transaction C, sans conflit, n'est envoyée qu'à l'Université.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & PoW & PoA Clique \\\midrule
+Bloc commun avant la partition & 165 & 223 \\\addlinespace
+\multicolumn{3}{@{}l}{\emph{Pendant la partition}} \\
+Université (isolée) : bloc & 167 (\texttt{0xbc254be3}) & 223 (figé) \\
+Ministère et Vérificateur : bloc & 171 (\texttt{0xa4bf2c29}) & 229 (\texttt{0x401398ee}) \\
+Difficulté totale, Université / majorité & 326,6 M / 334,3 M & 422 / 430 \\
+Diplôme A sur l'Université & \textbf{valide}, bloc 166 & en attente \\
+Diplôme B sur la majorité & valide & valide \\\addlinespace
+\multicolumn{3}{@{}l}{\emph{Après la reconnexion}} \\
+Convergence & 3,8\,s & 2,1\,s \\
+Réorganisation sur l'Université & 2 blocs abandonnés & aucune \\
+Diplôme A & \textbf{inconnu} & inconnu \\
+Diplôme B & valide & valide \\
+Transaction C & bloc 166, puis 173 & bloc 231 \\\bottomrule
+\end{tabular}
+\caption{Partition du réseau, puis reconnexion}\label{tab:test3}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\linewidth]{pow-partition}\\[6pt]
+\includegraphics[width=.8\linewidth]{pow-apres-partition}\\[6pt]
+\includegraphics[width=.8\linewidth]{pow-reorg}
+\caption{Partition en PoW : deux blocs 167 différents (haut), chaîne commune après reconnexion (milieu), réorganisation dans le journal de l'Université (bas)}\label{fig:partition}
+\end{figure}
+
+\paragraph{En PoW, les deux côtés avancent.} L'Université mine seule les blocs 166 et 167 et y inclut les transactions A et C. Interrogée à ce moment, elle répond que A est \emph{valide}. À la reconnexion, les nœuds comparent la difficulté totale : la chaîne majoritaire est plus lourde, l'Université abandonne donc ses deux blocs (figure~\ref{fig:partition}).
+\begin{itemize}
+  \item \textbf{A disparaît définitivement.} B a consommé le même nonce : A ne pourra plus jamais être incluse. Un diplôme confirmé devient inconnu.
+  \item \textbf{C survit.} Sans conflit, elle retourne dans la file d'attente et entre dans le bloc 173 de la chaîne commune.
+\end{itemize}
+
+\paragraph{En PoA, le côté minoritaire se fige.} L'Université ne peut pas signer seule. A et C restent en attente, et aucune émission n'est confirmée à tort. Après la reconnexion, A est rejetée à cause de son nonce et C est incluse.
+
+\paragraph{Interprétation.} Les deux réseaux convergent sans intervention. Ils diffèrent par ce qu'ils promettent pendant la coupure : le PoW reste \emph{disponible} des deux côtés au prix d'une confirmation trompeuse ; Clique à trois signataires préfère s'arrêter du côté minoritaire. Pour des diplômes, le second comportement est préférable : \textbf{mieux vaut une émission retardée qu'une émission qui disparaît}. La garantie n'est pas absolue, comme le montre la réorganisation du test 4.
+
+\subsection{Test 4 : arrêt de signataires en Clique}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Situation & Observation \\\midrule
+Trois signataires & Un bloc toutes les 5\,s \\
+Ministère arrêté & La production continue : intervalles de 5, \textbf{20}, 5, 5, 5 et 5\,s \\
+Ministère et Vérificateur arrêtés & Aucun bloc en 20\,s, bloc 238 figé, une transaction en attente \\
+Ministère redémarré & Transaction incluse après 10,2\,s \\
+Vérificateur redémarré & Réorganisation d'un bloc, puis retour à la normale \\\bottomrule
+\end{tabularx}
+\caption{Arrêt progressif des signataires (réseau PoA)}\label{tab:signataires}
+\end{table}
+
+\capture{0.78}{poa-un-signataire}{Un seul signataire sur trois : la chaîne est figée au bloc 238, une transaction attend}{fig:signataire}
+
+\paragraph{La règle de majorité est vérifiée.} Un signataire ne peut pas sceller deux blocs de suite. Seul, le nœud Université affiche \texttt{signed recently, must wait for others}. Il n'y a ni perte ni corruption : le réseau attend.
+
+\paragraph{L'intervalle de 20\,s.} Les journaux l'expliquent. Après le test de partition, la liaison directe entre Université et Vérificateur n'était pas encore rétablie : les deux nœuds communiquaient par le Ministère. Son arrêt les a donc isolés l'un de l'autre (\texttt{peercount=0}). Chacun a scellé son propre bloc 233, puis attendu que la liaison revienne. Cet épisode justifie le maillage complet : \textbf{avec une topologie en chaîne, l'arrêt du nœud central crée une partition}.
+
+\paragraph{Une confirmation ne suffit pas.} Au redémarrage, la transaction en attente a été incluse dans le bloc 239 du Ministère. Mais le Vérificateur, redémarré à son tour, a scellé un bloc 239 concurrent. C'était son tour : son bloc vaut 2 en difficulté, contre 1 pour celui du Ministère. Les trois nœuds ont adopté le sien et la transaction est \emph{redevenue en attente}, avant d'être incluse au bloc 240 (figure~\ref{fig:reorg-poa}). L'application devrait donc attendre plusieurs blocs avant d'annoncer une émission définitive.
+
+\capture{0.86}{poa-reorg}{Journal du nœud Université (PoA) : réorganisations aux blocs 233 et 239}{fig:reorg-poa}
+
+\subsection{Synthèse}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Critère & PoW & PoA Clique \\\midrule
+Rythme des blocs & Irrégulier & Constant, 5\,s \\
+Charge CPU & Un cœur par nœud en permanence & Négligeable \\
+Arrêt d'un nœud & Toléré, blocs plus lents & Toléré, retard possible au basculement \\
+Un seul nœud restant & Il continue de miner seul & Arrêt de la production \\
+Partition & Deux historiques, puis réorganisation & Le côté minoritaire se fige \\
+Réécriture de l'historique & Plus de la moitié de la puissance & Deux signataires sur trois \\
+Qui produit les blocs & Tout détenteur du genesis & Comptes autorisés \\\bottomrule
+\end{tabularx}
+\caption{Comparaison des deux configurations pour un registre de diplômes}\label{tab:synthese}
+\end{table}
+
+\textbf{Nous retenons PoA Clique} : les participants sont connus, le délai est prévisible, le coût énergétique négligeable, et une coupure suspend l'émission au lieu de la rendre trompeuse. Deux conditions accompagnent ce choix : au moins cinq signataires, et plusieurs blocs d'attente avant de considérer une émission comme acquise.

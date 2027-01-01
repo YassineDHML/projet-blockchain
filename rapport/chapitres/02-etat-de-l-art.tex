@@ -1,0 +1,39 @@
+\chapter{État de l'art}
+
+\section{Blockchain et diplômes}
+Deux revues systématiques situent le domaine. Alammary et al.~\cite{alammary} classent les applications de la blockchain à l'éducation, leurs bénéfices et les obstacles à leur adoption. Rustemi et al.~\cite{rustemi} se concentrent sur la vérification des certificats académiques : ils y voient un moyen de rendre la vérification plus rapide et moins dépendante d'une autorité centrale, tout en notant que les travaux restent en phase de développement.
+
+\section{Blockcerts}
+Blockcerts~\cite{blockcerts} est un standard ouvert pour émettre et vérifier des certificats ancrés sur une blockchain. Lancé en 2016 sur Bitcoin, il a été étendu à Ethereum. Les certificats d'un lot sont regroupés dans un arbre de Merkle et une seule transaction porte la racine. La vérification recalcule l'empreinte, suit la preuve jusqu'à la racine, puis contrôle la signature de l'émetteur, l'expiration et la révocation.
+
+Deux limites nous intéressent :
+\begin{itemize}
+  \item \textbf{une révocation en partie centralisée} : pour les certificats de type Open Badges, elle passe par une liste publiée à une adresse HTTP. Si ce serveur est indisponible, le statut ne peut plus être contrôlé ;
+  \item \textbf{une identité d'émetteur non garantie} : il n'existe pas de registre des émetteurs. Baldi et al.~\cite{baldi} montrent que les étapes de vérification sont exposées à une attaque par usurpation.
+\end{itemize}
+
+\section{EBSI}
+L'\emph{European Blockchain Services Infrastructure}~\cite{ebsi} répond à la question de l'identité. Elle place sur la blockchain des \textbf{registres de confiance} : identifiants décentralisés et clés publiques, accréditations des émetteurs, schémas de données. Le diplôme est une attestation signée que son titulaire conserve dans un portefeuille et dont il peut ne divulguer qu'une partie.
+
+Ce modèle suppose une gestion des identités (SSI/DID) hors du périmètre du projet. Nous en retenons un principe : un organisme de contrôle accrédite les établissements autorisés à émettre. C'est le rôle \texttt{ADMIN}, confié ici au ministère.
+
+\section{Travaux scientifiques}
+\textbf{EduCTX}~\cite{eductx} propose une plateforme de crédits universitaires inspirée du système ECTS, où les établissements sont les pairs du réseau et les crédits des jetons. \textbf{CredenceLedger}~\cite{credenceledger} est plus proche de notre approche : une blockchain à permissions qui ne stocke que des preuves compactes des attestations, vérifiables par des tiers. \textbf{Saramago et al.}~\cite{saramago} organisent les attestations en arbre, réparties sur plusieurs smart contracts, afin de rendre transparentes les pratiques de l'émetteur et de détecter les \og usines à diplômes \fg{}, au prix d'un système plus complexe.
+
+\section{Consensus dans une blockchain privée}
+De Angelis et al.~\cite{deangelis} étudient Aura et Clique sous l'angle du théorème CAP. Ils concluent que la PoA, déployée sur Internet en présence de nœuds byzantins, n'offre pas de garanties de cohérence suffisantes lorsque l'intégrité des données est essentielle. Ekparinya et al.~\cite{clones} décrivent l'\emph{attaque des clones} : un seul signataire malveillant, en dupliquant sa clé sur deux instances reliées à des groupes différents, peut provoquer une double dépense. Nos tests de partition (section~\ref{sec:resilience}) observent concrètement ces questions de cohérence.
+
+\section{Positionnement}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+ & Sur la blockchain & Révocation & Identité de l'émetteur \\\midrule
+Blockcerts & Racine de Merkle du lot & Liste HTTP ou convention sur les sorties de transaction & Clé publique liée par l'émetteur \\
+EBSI & Registres de confiance & Cadre de révocation EBSI & Registre d'émetteurs accrédités \\
+EduCTX & Jetons de crédits & -- & Établissements pairs du réseau \\
+CredenceLedger & Preuves compactes & -- & Blockchain à permissions \\
+\textbf{Ce projet} & Empreinte ou racine de Merkle & \textbf{Dans le contrat, par empreinte} & Rôle \texttt{ISSUER} accordé par \texttt{ADMIN} \\\bottomrule
+\end{tabularx}
+\caption{Positionnement par rapport aux solutions étudiées}
+\end{table}
+
+Nous reprenons l'ancrage par racine de Merkle de Blockcerts et l'accréditation des émetteurs d'EBSI, sous une forme simplifiée. L'apport pratique est d'inscrire la révocation dans le même registre que l'émission, y compris pour un diplôme émis par lot : le recruteur obtient une réponse complète de son propre nœud, même si l'université est hors ligne.

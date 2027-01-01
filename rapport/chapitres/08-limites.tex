@@ -1,0 +1,45 @@
+\chapter{Limites et perspectives}
+
+\section{Limites du prototype}
+\paragraph{Une preuve d'enregistrement, pas de vérité.} Le registre atteste qu'un compte autorisé a inscrit une empreinte. Il ne dit rien de la régularité de la délibération du jury.
+
+\paragraph{Un seul hôte.} Les trois nœuds tournent dans des conteneurs sur la même machine. La latence entre eux est quasi nulle et ils partagent le processeur. Les temps mesurés ne sont donc pas transposables à des serveurs distants, et une panne de la machine arrête tout le réseau. Les coupures simulées par Docker sont franches, sans perte partielle de paquets ni latence variable.
+
+\paragraph{Un consensus fragile à trois.} Avec trois signataires, Clique tolère un seul arrêt. Le PoW d'un réseau aussi petit n'offre pas de sécurité réelle : sa difficulté a été choisie pour un ordinateur portable, et un seul serveur la dépasserait.
+
+\paragraph{Un client ancien.} Geth 1.11.6 est imposé par l'énoncé car c'est l'une des dernières versions à miner en PoW sur un réseau privé. Il ne reçoit plus de correctifs et ne doit pas être utilisé en production.
+
+\paragraph{Un document figé.} L'empreinte porte sur les octets du PDF. Un fichier réenregistré, imprimé puis numérisé, ou recompressé par une messagerie n'est plus reconnu, même si son contenu est identique.
+
+\paragraph{Le fichier de preuve.} Un diplôme émis par lot exige deux fichiers. Si le diplômé perd sa preuve, l'université peut la recalculer, à condition d'avoir conservé la liste des empreintes du lot.
+
+\paragraph{Une révocation au cas par cas.} Si la clé de l'émetteur est volée, retirer son rôle bloque les émissions suivantes, mais les diplômes frauduleux déjà émis doivent être révoqués un par un.
+
+\paragraph{La portée des mesures.} Les mesures proviennent d'une seule machine. Seul le temps de bloc PoW a été mesuré deux fois ; les tests de résilience ont été déroulés une fois par réseau dans leur version finale. Les écarts-types décrivent la dispersion à l'intérieur de la série, pas la variation d'un jour à l'autre.
+
+\section{Faisabilité}
+Le prototype répond à la question posée : avec trois organismes, un contrat de moins de 200 lignes, commentaires compris, et deux pages web, un recruteur peut vérifier un diplôme en quelques secondes sans contacter l'université et sans compte. Les huit scénarios de l'énoncé ont été exécutés sur les deux configurations.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Critère & Évaluation \\\midrule
+Technique & Acquise à l'échelle du prototype. L'émission par lot rend le coût indépendant de la taille de la promotion. \\
+Consensus & PoA Clique convient mieux qu'un PoW à des organismes identifiés. Une mise en production demande au moins cinq signataires. \\
+Sécurité & Conditionnée à la protection de la clé d'émission et à une double validation. \\
+Données personnelles & Aucune donnée en clair sur la chaîne ; une analyse d'impact reste à mener. \\
+Organisation & Point le plus délicat : gouvernance du consortium, exploitation des nœuds, procédure de révocation. \\\bottomrule
+\end{tabularx}
+\caption{Synthèse de faisabilité}
+\end{table}
+
+Une blockchain n'est justifiée que si \emph{plusieurs} organismes refusent de s'en remettre à un seul. Pour une université isolée, une signature électronique qualifiée du PDF et un service de révocation suffiraient, à moindre coût. L'intérêt apparaît avec un consortium d'établissements et un ministère, où personne ne peut réécrire seul l'historique.
+
+\section{Perspectives}
+\begin{enumerate}
+  \item \textbf{Protéger les clés} : portefeuille matériel ou HSM pour l'émetteur, rôle \texttt{ADMIN} confié à un contrat multisignature.
+  \item \textbf{Élargir le consortium} : plusieurs universités signataires, réparties sur des sites distincts, avec un consensus à finalité immédiate (QBFT) pour supprimer les réorganisations.
+  \item \textbf{Révoquer par période} : invalider d'un coup les émissions d'un compte postérieures à la date de compromission.
+  \item \textbf{Simplifier la remise} : intégrer la preuve de Merkle au PDF comme pièce jointe, avec un code QR menant à la page de vérification.
+  \item \textbf{S'aligner sur les standards} : émettre des attestations au format \emph{Verifiable Credentials} du W3C, que le diplômé présente depuis un portefeuille numérique.
+  \item \textbf{Industrialiser} : client maintenu, supervision des nœuds, alerte en cas d'isolement ou de chaîne figée, audit du contrat par un tiers.
+\end{enumerate}

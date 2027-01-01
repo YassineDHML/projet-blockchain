@@ -1,0 +1,65 @@
+\chapter{Tests fonctionnels}
+
+\section{Tests du contrat}
+La suite compte 19 tests, exécutés sur le réseau local de Hardhat en quelques secondes. Les huit premiers correspondent aux cas exigés par l'énoncé (figure~\ref{fig:tests}).
+
+\capture{0.9}{tests-hardhat}{Exécution de la suite de tests Hardhat}{fig:tests}
+
+Les autres couvrent les situations limites : séparation des rôles et remplacement d'un émetteur compromis, identifiant de lot déjà pris, révocation inconnue, répétée ou sans motif, impossibilité de réémettre un diplôme révoqué, seconde préimage, et absence de \texttt{PUSH0} dans le bytecode.
+
+Le rejet d'une preuve incorrecte (cas 8) est testé de cinq façons : hash altéré, preuve tronquée, ordre inversé, preuve d'un autre diplôme, lot inexistant.
+
+\section{Déploiement}
+Un même script déploie le contrat sur chacun des réseaux. Hardhat compare le \texttt{chainId} du nœud à celui attendu et refuse de déployer en cas d'écart.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+Réseau & chainId & Adresse du contrat & Gas \\\midrule
+PoW & 42 & \texttt{0xB5fc96357bB83599c2eaf18b165DFA1BFE6d7A3f} & 1\,212\,006 \\
+PoA Clique & 43 & \texttt{0x188C17BABEE3139DB78d09873a02bd825A76447f} & 1\,212\,006 \\\bottomrule
+\end{tabular}
+\caption{Contrats déployés}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\linewidth]{deploiement-pow}\\[6pt]
+\includegraphics[width=.8\linewidth]{deploiement-poa}
+\caption{Déploiement sur les réseaux PoW et PoA}
+\end{figure}
+
+\paragraph{Contrainte PUSH0.} Nous avons vérifié la mise en garde de l'énoncé en soumettant un code contenant \texttt{PUSH0} aux deux réseaux. Tous deux répondent \texttt{invalid opcode: PUSH0}. Le réglage \texttt{evmVersion: "paris"} est donc indispensable.
+
+\section{Scénarios de validation dans l'application}
+Un script pilote un vrai navigateur sur les deux pages et le réseau actif, avec des PDF neufs à chaque exécution. Les résultats sont identiques en PoW et en PoA.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}clYl@{}}\toprule
+N° & Scénario & Résultat observé & Illustration \\\midrule
+1 & Diplôme émis par l'université & Valide depuis le nœud Vérificateur & fig.~\ref{fig:verif-a} \\
+2 & PDF modifié & Inconnu ou invalide & fig.~\ref{fig:verif-b} \\
+3 & Diplôme révoqué & Révoqué, avec motif et date & fig.~\ref{fig:verif-c} \\
+4 & Compte non autorisé & \texttt{AccessControlUnauthorizedAccount} & fig.~\ref{fig:intrus} \\
+5 & Diplôme émis par lot & Valide avec sa preuve, inconnu sans elle & fig.~\ref{fig:verif-d} \\
+6 & Preuve de Merkle modifiée & Inconnu ou invalide & fig.~\ref{fig:verif-e} \\
+7 & Nœud arrêté puis redémarré & Données retrouvées & section~\ref{sec:resilience} \\
+8 & Partition puis reconnexion & Réorganisation analysée & section~\ref{sec:resilience} \\\bottomrule
+\end{tabularx}
+\caption{Scénarios de validation de l'énoncé}\label{tab:scenarios}
+\end{table}
+
+Le script contrôle aussi :
+\begin{itemize}
+  \item que la révocation d'un diplôme d'un lot laisse les autres valides ;
+  \item qu'une preuve correcte mais désignant un autre contrat est refusée ;
+  \item que la page du recruteur n'envoie que des requêtes de lecture (\texttt{eth\_call}, \texttt{eth\_chainId}, \texttt{net\_peerCount} et lecture du dernier bloc).
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth]{app-verification-valide}\caption{Scénario 1 : diplôme valide}\label{fig:verif-a}\end{subfigure}\hfill
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth]{app-verification-modifie}\caption{Scénario 2 : PDF modifié}\label{fig:verif-b}\end{subfigure}\\[10pt]
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth]{app-verification-revoque}\caption{Scénario 3 : diplôme révoqué}\label{fig:verif-c}\end{subfigure}\hfill
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth]{app-verification-lot}\caption{Scénario 5 : diplôme de lot avec sa preuve}\label{fig:verif-d}\end{subfigure}\\[10pt]
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth]{app-verification-preuve-modifiee}\caption{Scénario 6 : preuve de Merkle modifiée}\label{fig:verif-e}\end{subfigure}\hfill
+\begin{subfigure}[t]{.48\linewidth}\includegraphics[width=\linewidth,trim=0 525 0 0,clip]{app-compte-non-autorise}\caption{Scénario 4 : compte sans rôle \texttt{ISSUER}. Le refus vient du contrat, pas de la page.}\label{fig:intrus}\end{subfigure}
+\caption{Scénarios 1 à 6 dans l'application : page du recruteur (a à e) et page de délivrance (f)}
+\end{figure}

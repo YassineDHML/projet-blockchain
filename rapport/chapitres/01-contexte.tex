@@ -1,0 +1,39 @@
+\chapter{Contexte et problématique}
+
+\section{Le problème}
+Lorsqu'un recruteur reçoit la copie numérique d'un diplôme, il n'a aucun moyen simple d'en contrôler l'authenticité. Il doit contacter l'établissement, attendre une réponse et s'en remettre à la disponibilité d'un service administratif. Or un fichier PDF se modifie en quelques minutes : un nom, une mention ou une date peuvent changer sans laisser de trace visible.
+
+Vérifier un diplôme revient à répondre à trois questions :
+\begin{enumerate}
+  \item \textbf{Intégrité} : le document est-il identique à celui qui a été délivré ?
+  \item \textbf{Authenticité} : a-t-il été délivré par un établissement autorisé ?
+  \item \textbf{Validité} : est-il toujours valable, ou a-t-il été révoqué ?
+\end{enumerate}
+
+\section{Le principe étudié}
+Ce projet étudie la faisabilité d'une réponse fondée sur une blockchain Ethereum privée. Le document n'est jamais publié. À la délivrance, l'établissement calcule l'empreinte SHA-256~\cite{fips180} du PDF et l'inscrit dans un smart contract. Le recruteur recalcule l'empreinte du fichier reçu et interroge le contrat depuis \emph{son propre nœud}. Si un seul octet a changé, l'empreinte est différente et le diplôme est inconnu du registre.
+
+Pour une promotion entière, inscrire chaque empreinte serait coûteux. Un arbre de Merkle~\cite{merkle} permet de n'inscrire qu'une valeur, la racine, tout en laissant chaque diplômé prouver individuellement que son diplôme appartient au lot.
+
+\section{Objectifs}
+Le travail suit les quatre étapes de l'énoncé, étiquetées \texttt{semaine-1} à \texttt{semaine-4} dans Git :
+\begin{itemize}
+  \item un réseau privé de trois nœuds Geth, dans deux configurations : preuve de travail (PoW) et preuve d'autorité (PoA Clique) ;
+  \item un smart contract \texttt{CertificateRegistry} pour l'émission individuelle, l'émission par lot, la vérification et la révocation ;
+  \item deux applications web, l'une pour l'établissement, l'autre pour le recruteur ;
+  \item une évaluation expérimentale (consensus, gas, résilience) et une analyse des menaces selon STRIDE.
+\end{itemize}
+
+La question à laquelle ce rapport répond est donc : \emph{cette solution est-elle techniquement faisable, à quel coût et avec quelles limites ?}
+
+\section{Organisation du travail}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}llll@{}}\toprule
+Membre & Rôle & Responsabilités principales & Semaines \\\midrule
+\membreUn & Administrateur réseau & Geth, genesis, nœuds, consensus, résilience & 1 et 4 \\
+\membreDeux & Développeur smart contract & Solidity, AccessControl, tests & 2 \\
+\membreTrois & Développeur application & Empreintes, arbre de Merkle, interfaces & 3 \\
+\membreQuatre & Analyste sécurité & Bibliographie, STRIDE, expérimentations & 1 et 4 \\\bottomrule
+\end{tabular}
+\caption{Répartition indicative des responsabilités}\label{tab:roles}
+\end{table}

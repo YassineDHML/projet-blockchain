@@ -1,0 +1,49 @@
+\chapter{Analyse des menaces (STRIDE)}
+
+\section{Périmètre et hypothèses}
+L'analyse porte sur la chaîne complète : poste de la scolarité, application, interfaces RPC, nœuds, contrat et poste du recruteur. Nous supposons que SHA-256, Keccak-256 et ECDSA ne sont pas cassés, et que l'établissement contrôle l'identité de ses diplômés avant l'émission. \textbf{La blockchain garantit qu'une empreinte a été enregistrée par un compte autorisé ; elle ne garantit pas que le diplôme était mérité.}
+
+Les biens à protéger sont, par ordre d'importance : la clé de l'émetteur, la clé de l'administrateur, l'intégrité du registre, puis la disponibilité de la vérification.
+
+\section{Vérifications effectuées}
+Plusieurs protections citées dans le tableau~\ref{tab:stride} ont été testées sur les réseaux, et pas seulement déclarées.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+Essai sur le nœud Université & Réponse \\\midrule
+\texttt{eth\_sendTransaction} au nom du compte émetteur & \texttt{unknown account} \\
+\texttt{admin\_peers} par HTTP & \texttt{method does not exist/is not available} \\
+\texttt{personal\_listAccounts} par HTTP & \texttt{method does not exist/is not available} \\
+Émission signée par le compte \texttt{intrus} & \texttt{AccessControlUnauthorizedAccount} \\
+Téléchargement d'un fichier de clé par l'application & erreur 404, y compris avec un chemin encodé \\\bottomrule
+\end{tabularx}
+\caption{Essais de sécurité}
+\end{table}
+
+L'appel \texttt{eth\_accounts} révèle en revanche l'adresse du compte producteur de blocs. Cette information est déjà publique en PoW et n'ouvre aucun droit dans le contrat.
+
+\section{Tableau des menaces et synthèse}
+STRIDE classe les menaces en six catégories : usurpation (\textbf{S}), altération (\textbf{T}), répudiation (\textbf{R}), divulgation (\textbf{I}), déni de service (\textbf{D}) et élévation de privilège (\textbf{E}). La gravité tient compte de l'impact et de la facilité de l'attaque \emph{après} les protections en place. Le tableau~\ref{tab:stride} couvre les huit menaces demandées, en séparant l'accès aux interfaces RPC de l'accès aux données, et deux autres liées au consensus.
+
+Les menaces visant le \emph{document} (falsification, modification) sont bien couvertes par la cryptographie. Le risque se déplace vers les \emph{clés} et les \emph{personnes} : un émetteur compromis ou malhonnête produit des diplômes techniquement authentiques. Les mesures prioritaires sont donc la protection matérielle de la clé d'émission et la double validation. La troisième priorité, moins intuitive, est l'état du nœud interrogé : une réponse n'est fiable que si le nœud est synchronisé.
+
+\begin{landscape}
+\setlength{\LTpre}{0pt}\captionsetup{skip=4pt}
+\footnotesize\renewcommand{\arraystretch}{1}\setlength{\tabcolsep}{4pt}\setlength{\defaultaddspace}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}c>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{6.0cm}c@{}}
+\caption{Analyse STRIDE}\label{tab:stride}\\
+\toprule Menace & Cat. & Conséquences & Protections en place & Améliorations envisageables & Gravité \\\midrule\endfirsthead
+\toprule Menace & Cat. & Conséquences & Protections en place & Améliorations envisageables & Gravité \\\midrule\endhead
+\bottomrule\endfoot
+Falsification d'un diplôme & S, T & Un candidat présente un diplôme créé de toutes pièces. & Empreinte absente du registre : résultat \og inconnu \fg{} (scénario 2). Une preuve désignant un autre contrat est refusée. & Diffuser l'adresse officielle du contrat par un canal signé. & Faible \\\addlinespace
+Modification d'un fichier PDF & T & Nom, mention ou date modifiés. & Résistance de SHA-256 : tout octet changé donne une autre empreinte. & Informer les diplômés qu'un PDF réenregistré change aussi d'empreinte. & Faible \\\addlinespace
+Vol de la clé privée de l'émetteur & S, E & L'attaquant émet et révoque au nom de l'université jusqu'à sa détection. & Clé chiffrée, jamais placée sur un nœud, déchiffrée dans le navigateur seulement. \texttt{ADMIN} peut retirer le rôle, et la page le signale au recruteur. & Clé dans un module matériel (HSM), signature à plusieurs, invalidation des émissions postérieures à une date. & \textbf{Élevée} \\\addlinespace
+Émission frauduleuse par un agent interne & S, R & Un faux diplôme porte une empreinte authentique. & Rôle \texttt{ISSUER} nécessaire (scénario 4). Chaque émission est horodatée et attribuée à un compte par un événement non effaçable. & Validation par deux agents, un compte par agent, rapprochement périodique avec la liste des diplômés. & \textbf{Élevée} \\\addlinespace
+Révocation non autorisée & T, D & Un diplôme valable est présenté comme révoqué. & Rôle \texttt{ISSUER} nécessaire, motif obligatoire, auteur tracé. Une empreinte étrangère au registre ne peut pas être révoquée. & Limiter la révocation à l'établissement d'origine, prévoir une annulation motivée par \texttt{ADMIN}. & Moyenne \\\addlinespace
+Indisponibilité d'un nœud & D & Émission ou vérification impossible depuis ce nœud. & Registre répliqué trois fois ; la production continue avec deux nœuds ; resynchronisation automatique (tests 1 et 4). & Davantage de nœuds, supervision, second nœud pour le vérificateur. & Moyenne \\\addlinespace
+Arrêt de deux signataires Clique & D & Plus aucun bloc : ni émission, ni révocation. La lecture reste possible. & Aucune : c'est la règle de majorité. Les transactions en attente sont incluses au retour d'un signataire (test 4). & Cinq signataires ou plus, tenus par des organismes distincts. & Moyenne \\\addlinespace
+Problèmes de synchronisation, nœud isolé & T, I & Le recruteur voit \og valide \fg{} un diplôme révoqué ailleurs (test 2). Une émission confirmée d'un seul côté peut disparaître (test 3). & La page affiche le bloc consulté et signale un nœud sans pair, ou une chaîne figée depuis plus de 60\,s. & Attendre plusieurs confirmations avant de remettre un diplôme, comparer le hash de tête de plusieurs nœuds. & \textbf{Élevée} \\\addlinespace
+Prise de contrôle du consensus & T & Réécriture de l'historique récent : 51\,\% de la puissance en PoW, deux signataires sur trois en PoA. & Genesis et signataires fixés, réseau fermé (\texttt{nodiscover}, \texttt{netrestrict}). Le nœud Ministère témoigne de l'historique. & PoA avec davantage de signataires, ou consensus à finalité immédiate (IBFT, QBFT). & Moyenne \\\addlinespace
+Accès non autorisé aux interfaces RPC & E, D & Administration du nœud, signature par un compte déverrouillé, saturation. & RPC publié sur \texttt{127.0.0.1} seulement, modules d'administration fermés. Le compte déverrouillé de Clique n'a aucun rôle dans le contrat. & Authentification et chiffrement par un proxy inverse (TLS), limitation de débit, signature des blocs déléguée à Clef. & Moyenne \\\addlinespace
+Accès aux données, ré-identification & I & Relier une empreinte à une personne. & Aucune donnée personnelle sur la chaîne. Code aléatoire de 128 bits dans chaque PDF. Motifs de révocation prédéfinis. & Analyse d'impact (protection des données), empreinte salée par diplôme. & Faible \\
+\end{longtable}
+\end{landscape}

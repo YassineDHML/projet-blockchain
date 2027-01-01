@@ -1,0 +1,195 @@
+\chapter{Conception et implémentation}
+
+\section{Réseau blockchain}
+\subsection{Genesis communs}
+Chaque réseau part d'un fichier genesis partagé par ses trois nœuds (table~\ref{tab:reseaux}). Les deux chaînes ont des \texttt{chainId} différents : une transaction signée pour l'une est refusée par l'autre, et une preuve de diplôme indique sans ambiguïté à quel réseau elle se rapporte.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+ & Configuration 1 : PoW & Configuration 2 : PoA Clique \\\midrule
+\texttt{chainId} et \texttt{networkid} & 42 & 43 \\
+Consensus & Ethash & Clique, période 5 s, epoch 30\,000 \\
+Difficulté initiale & \texttt{0x200000} (2\,097\,152) & 1 \\
+Production des blocs & 1 thread de minage par nœud & 3 signataires inscrits dans \texttt{extraData} \\
+Forks activés & jusqu'à London & jusqu'à London \\\bottomrule
+\end{tabularx}
+\caption{Paramètres des deux réseaux}\label{tab:reseaux}
+\end{table}
+
+\paragraph{Calibrage de la difficulté.} Ethash n'ajuste la difficulté que d'environ 1/2048 par bloc : sur une chaîne courte, c'est la valeur du genesis qui fixe le rythme. Un premier essai donnait 290\,kH/s pour les trois nœuds réunis. Nous avons retenu \texttt{0x200000}, soit environ 7\,s attendues par bloc, pour rester dans le même ordre de grandeur que les 5\,s de Clique. Le temps réellement mesuré est plus long (section~\ref{sec:consensus}) : les délais bruts des deux réseaux ne se comparent donc pas directement.
+
+\paragraph{Clique.} Le champ \texttt{extraData} du genesis contient 32 octets libres, les adresses des trois signataires, puis 65 octets réservés à la signature~\cite{eip225}. Un signataire ne peut signer qu'un bloc sur $\lfloor 3/2 \rfloor + 1 = 2$ blocs consécutifs : \textbf{deux signataires au moins sont nécessaires} pour que la chaîne avance.
+
+\subsection{Démarrage et connexion}\label{sec:connexion}
+Les nœuds sont lancés avec \texttt{--nodiscover} : ils ne se trouvent pas seuls. L'énoncé propose \texttt{admin.addPeer} ou \texttt{static-nodes.json}. La seconde solution ne fonctionne pas avec la version retenue, qui affiche au démarrage :
+\begin{lstlisting}[language={}]
+ERROR The static-nodes.json file is deprecated and ignored.
+      Use P2P.StaticNodes in config.toml instead.
+\end{lstlisting}
+Notre script lit donc l'adresse \texttt{enode} de chaque nœud et appelle \texttt{admin.addPeer} sur les deux autres. Geth retente la connexion après une coupure, ce que confirment les tests de résilience. Cette liste n'existe qu'en mémoire : un nœud redémarré l'a perdue, et ce sont ses pairs, toujours actifs, qui le rappellent.
+
+\begin{lstlisting}[language=bash,float=htbp,caption={Options de démarrage d'un nœud (\texttt{network/start-node.sh})}]
+exec geth --datadir "$DATADIR" \
+  --networkid "$CHAIN_ID" --syncmode full --nodiscover \
+  --nodekey "/config/comptes/noeud-$NOEUD.key" \
+  --port "$P2P_PORT" --nat "extip:$P2P_IP" --netrestrict 172.42.0.0/24 \
+  --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3 \
+  --http.vhosts localhost,127.0.0.1 --http.corsdomain "$CORS" \
+  --miner.etherbase "$SEALER" $MINAGE
+# PoW : --mine --miner.threads 1 --ethash.dagdir /dag
+# PoA : --mine --unlock "$SEALER" --password ... --allow-insecure-unlock
+\end{lstlisting}
+
+L'API HTTP n'expose que \texttt{eth}, \texttt{net} et \texttt{web3}, et n'est publiée que sur \texttt{127.0.0.1}. Les fonctions \texttt{admin} et \texttt{personal} ne sont accessibles que par le socket IPC, à l'intérieur du conteneur.
+
+\subsection{Rôle des nœuds}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+Nœud & Rôle métier & PoW & PoA Clique \\\midrule
+Université & Émet et révoque & Mineur & Signataire \\
+Ministère & Déploie le contrat, gère les rôles & Mineur & Signataire \\
+Vérificateur & Lit le registre & Mineur & Signataire \\\bottomrule
+\end{tabularx}
+\caption{Rôles des nœuds dans les deux configurations}
+\end{table}
+En PoW, n'importe quel nœud possédant le genesis peut miner : le pouvoir vient de la puissance de calcul. En PoA, seuls les comptes inscrits dans le genesis, ou ajoutés par vote, peuvent produire un bloc : le pouvoir vient de l'identité.
+
+\subsection{Preuves de synchronisation}
+Les captures~\ref{fig:synchro-pow} et~\ref{fig:synchro-poa} interrogent la console Geth des trois nœuds au même instant : même numéro de bloc, même hash, deux pairs chacun. La capture~\ref{fig:peers} montre la sortie complète de \texttt{admin.peers} sur un nœud ; le champ \texttt{static: true} confirme une connexion établie par \texttt{admin.addPeer}.
+
+\capture{0.74}{pow-synchro}{Réseau PoW : \texttt{admin.peers}, \texttt{eth.blockNumber} et hash du bloc sur les trois nœuds}{fig:synchro-pow}
+\capture{0.74}{poa-synchro}{Réseau PoA Clique : mêmes contrôles}{fig:synchro-poa}
+\capture{0.74}{poa-admin-peers}{Sortie de \texttt{admin.peers} sur le nœud Université (réseau PoA)}{fig:peers}
+
+\paragraph{Un fork observé au démarrage.} En PoA, chaque signataire scelle son propre bloc 1 avant que les pairs ne soient connectés. Quelques secondes après le lancement, les nœuds n'étaient donc pas d'accord sur le bloc 2 (figure~\ref{fig:fork}). Les journaux du Ministère signalent ensuite deux réorganisations, puis les chaînes convergent. Un script qui déploierait un contrat dès le premier bloc risquerait de le faire sur une branche abandonnée.
+\capture{0.74}{poa-fork-demarrage}{Fork transitoire au premier démarrage de Clique : au bloc 2, le Ministère n'a pas le même hash que les deux autres nœuds}{fig:fork}
+
+\section{Smart contract \texttt{CertificateRegistry}}
+\subsection{Modèle de données}
+\begin{lstlisting}[language=Solidity,caption={Structures du contrat}]
+enum Status { Unknown, Valid, Revoked }
+
+struct Certificate {      // un seul emplacement de stockage (20 + 8 + 4 octets)
+    address issuer;
+    uint64 issuedAt;
+    uint32 promotion;
+}
+struct Batch {
+    bytes32 merkleRoot;
+    address issuer;
+    uint64 issuedAt;
+    uint32 promotion;
+    uint32 size;
+}
+struct Revocation { address revokedBy; uint64 revokedAt; string reason; }
+
+mapping(bytes32 certHash => Certificate) private _certificates;
+mapping(bytes32 batchId => Batch) private _batches;
+mapping(bytes32 certHash => Revocation) private _revocations; // commun aux deux modes
+\end{lstlisting}
+
+\subsection{Rôles}
+Le contrat hérite d'\texttt{AccessControl}~\cite{openzeppelin}. \texttt{ADMIN} est le \texttt{DEFAULT\_ADMIN\_ROLE} ; le constructeur l'attribue au déployeur et attribue \texttt{ISSUER} au compte de l'université. Les deux rôles sont disjoints : l'administrateur ne peut pas émettre, l'émetteur ne peut pas accorder de rôle.
+
+\subsection{Fonctions}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}llY@{}}\toprule
+\normalfont Fonction & Accès & Effet \\\midrule
+issueCertificate & \texttt{ISSUER} & Enregistre une empreinte ; refuse une empreinte déjà émise \\
+issueBatch & \texttt{ISSUER} & Enregistre la racine d'une promotion ; refuse un identifiant déjà pris \\
+revokeCertificate & \texttt{ISSUER} & Révoque un diplôme individuel avec un motif \\
+revokeBatchCertificate & \texttt{ISSUER} & Révoque un seul diplôme d'un lot, sur présentation de sa preuve \\
+verifyCertificate & \texttt{view}, libre & Statut d'un diplôme individuel \\
+verifyBatchCertificate & \texttt{view}, libre & Statut d'un diplôme de lot à partir de sa preuve \\\bottomrule
+\end{tabularx}
+\caption{Fonctions principales du contrat}
+\end{table}
+
+\begin{lstlisting}[language=Solidity,float=htbp,caption={Émission individuelle et vérification par lot}]
+function issueCertificate(bytes32 certHash, uint32 promotion) external onlyRole(ISSUER_ROLE) {
+    if (certHash == bytes32(0)) revert EmptyHash();
+    if (_certificates[certHash].issuer != address(0)) revert AlreadyIssued(certHash);
+    _certificates[certHash] = Certificate(msg.sender, uint64(block.timestamp), promotion);
+    emit CertificateIssued(certHash, msg.sender, promotion);
+}
+
+function _isInBatch(bytes32 certHash, bytes32 batchId, bytes32[] calldata proof)
+    private view returns (bool)
+{
+    bytes32 root = _batches[batchId].merkleRoot;
+    return root != bytes32(0) && MerkleProof.verifyCalldata(proof, root, leafOf(certHash));
+}
+\end{lstlisting}
+
+Trois décisions méritent d'être expliquées.
+\begin{itemize}
+  \item \textbf{L'identifiant du lot est choisi par l'émetteur}, et non attribué par un compteur. Une réorganisation de la chaîne peut changer l'ordre des transactions ; un compteur donnerait alors un autre numéro au lot et rendrait caducs les fichiers de preuve déjà remis.
+  \item \textbf{Révoquer un diplôme de lot exige sa preuve de Merkle.} Le contrat ne connaît que la racine : sans cette preuve, on pourrait marquer comme \og révoquée \fg{} une empreinte qui n'a jamais été émise.
+  \item \textbf{La table des révocations est commune aux deux modes.} Un même diplôme émis des deux façons ne peut pas être révoqué d'un côté et valide de l'autre.
+\end{itemize}
+
+\subsection{Événements}
+\texttt{CertificateIssued}, \texttt{BatchIssued} et \texttt{CertificateRevoked} tracent chaque opération. Leurs champs indexés permettent de retrouver l'historique d'une empreinte, d'un lot ou d'un émetteur. L'événement de révocation porte le motif et, le cas échéant, le lot d'origine.
+
+\section{Arbre de Merkle}\label{sec:merkle}
+\subsection{Convention}
+Une incohérence entre le contrat et l'application rendrait toutes les preuves invalides. La convention est la suivante, $h$ étant l'empreinte SHA-256 du PDF :
+\begin{align*}
+  \text{feuille}(h) &= \mathrm{keccak256}\big(\mathrm{keccak256}(h)\big) \\
+  \text{nœud}(a,b) &= \mathrm{keccak256}\big(\min(a,b)\,\|\,\max(a,b)\big)
+\end{align*}
+\begin{itemize}
+  \item Les \textbf{paires triées} sont imposées par \texttt{MerkleProof} d'OpenZeppelin. La preuve est une simple liste ordonnée de hashs, sans indication gauche ou droite.
+  \item Le \textbf{double hachage} distingue une feuille d'un nœud interne. Sans lui, un attaquant pourrait présenter un nœud interne comme un diplôme (attaque par seconde préimage). Un test dédié vérifie ce rejet.
+  \item Les \textbf{feuilles sont triées} avant la construction : la racine ne dépend pas de l'ordre de sélection des fichiers.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize,level distance=1.15cm,
+  n/.style={draw=gris,rounded corners=2pt,fill=white,minimum width=1.5cm,minimum height=.6cm},
+  p/.style={n,draw=orange,very thick,fill=orange!10}, c/.style={n,draw=bleu,very thick,fill=bleu!10},
+  level 1/.style={sibling distance=6.6cm},level 2/.style={sibling distance=3.3cm}]
+  \node[c] {racine $R$}
+    child {node[c] {$N_{12}$} child {node[c] {$F_1$}} child {node[p] {$F_2$}}}
+    child {node[p] {$N_{34}$} child {node[n] {$F_3$}} child {node[n] {$F_4$}}};
+\end{tikzpicture}
+\caption{Vérification du diplôme 1 : la preuve contient $F_2$ et $N_{34}$ (orange) ; le contrat recalcule $F_1$, $N_{12}$ puis $R$ (bleu) et compare $R$ à la racine enregistrée.}
+\end{figure}
+
+\subsection{Contrôle de la convention}
+Notre construction (\texttt{lib/merkle.mjs}) est comparée à la bibliothèque JavaScript d'OpenZeppelin pour toutes les tailles de 1 à 33 diplômes : mêmes racines, mêmes preuves. Le test contrôle aussi que \texttt{leafOf} du contrat donne la même feuille que l'application.
+
+\subsection{Fichier de preuve}
+\begin{lstlisting}[language={},caption={Fichier de preuve remis à un diplômé (hashs abrégés)}]
+{
+  "format": "preuve-diplome/1",
+  "lot": "GL-2026",
+  "batchId": "0x474c2d3230323600...00",
+  "empreinte": "0x0405dadf8a70f67f...681b2c",
+  "preuve": [ "0xa64cfb17...4dd664", "0x93e9e323...952fc1", "0xce2c6a48...1371e8" ],
+  "racine": "0x79772a3a7d0c3daa...e1f4c9",
+  "contrat": "0xB5fc96357bB83599c2eaf18b165DFA1BFE6d7A3f",
+  "chainId": 42
+}
+\end{lstlisting}
+Il ne contient aucune donnée personnelle, pas même le nom du fichier PDF.
+
+\section{Application web}
+L'application se compose de deux pages indépendantes, servies par deux processus distincts et reliées à deux nœuds différents. Le recruteur ne dépend donc ni du serveur ni du nœud de l'université.
+
+\capture{0.56}{app-delivrance-lot}{Émission d'une promotion de 12 diplômes : une transaction, un fichier de preuve par diplômé}{fig:delivrance}
+
+\subsection{Délivrance}
+L'agent de la scolarité ouvre son fichier de clé, sélectionne un ou plusieurs PDF, puis choisit l'émission individuelle ou par promotion (figure~\ref{fig:delivrance}). En mode promotion, la racine est affichée avant l'envoi et un fichier de preuve est proposé pour chaque diplôme. Les motifs de révocation sont choisis dans une liste : le motif étant public, un texte libre risquerait de contenir des données personnelles.
+
+\subsection{Vérification}
+Le recruteur fournit le PDF et, pour un diplôme de lot, le fichier de preuve. La page distingue trois résultats : valide, révoqué, inconnu ou invalide. Tous les appels sont des \texttt{eth\_call} évalués sur un même bloc, dont le numéro est affiché.
+
+Deux précautions complètent l'énoncé :
+\begin{itemize}
+  \item \textbf{L'adresse du contrat ne vient jamais du fichier de preuve.} Un faussaire pourrait déployer son propre registre et y renvoyer le recruteur. L'adresse officielle fait partie de la configuration de la page, et une preuve qui en désigne une autre est refusée.
+  \item \textbf{La page signale un nœud isolé}, c'est-à-dire sans aucun pair ou sans nouveau bloc depuis 60\,s. La section~\ref{sec:resilience} montre pourquoi : un nœud isolé déclare valide un diplôme révoqué.
+\end{itemize}
+
+\subsection{Protection de la clé}
+Le fichier de clé est déchiffré dans le navigateur et n'est jamais transmis. Une politique de sécurité de contenu (CSP) limite les requêtes de la page à elle-même et à son nœud, ce qui réduit le risque de fuite de la clé en cas d'injection de script. Le serveur web ne donne accès qu'aux dossiers de l'application ; un test contrôle que les fichiers de clé ne sont pas téléchargeables.
