@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier un diplôme</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script type="importmap" nonce="__NONCE__">{"imports":{"ethers":"/vendor/ethers.min.js"}}</script>
+<script type="module" src="/verification.mjs"></script>
+</head>
+<body data-rpc="__RPC__">
+<header><div>
+  <h1>Vérifier un diplôme</h1>
+  <p>Le fichier reste sur votre ordinateur : seule son empreinte est comparée au registre.</p>
+  <p id="etat" class="etat" role="status">Connexion au nœud Vérificateur…</p>
+</div></header>
+<main>
+  <section>
+    <form id="formulaire">
+      <label for="pdf">Diplôme reçu (PDF)</label>
+      <input type="file" id="pdf" accept="application/pdf,.pdf" required>
+      <br>
+      <label for="preuve">Fichier de preuve (JSON) <small>nécessaire si le diplôme a été émis avec une promotion</small></label>
+      <input type="file" id="preuve" accept="application/json,.json">
+      <br>
+      <button id="verifier" disabled>Vérifier le diplôme</button>
+    </form>
+  </section>
+  <div id="resultat" aria-live="polite"></div>
+</main>
+</body>
+</html>

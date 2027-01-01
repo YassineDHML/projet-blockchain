@@ -26,6 +26,9 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "deploy:pow": "hardhat run scripts/deployer.js --network pow",
-    "deploy:poa": "hardhat run scripts/deployer.js --network poa"
+    "deploy:poa": "hardhat run scripts/deployer.js --network poa",
+    "app:delivrance": "node app/server.mjs delivrance",
+    "app:verification": "node app/server.mjs verification",
+    "scenarios": "node outils/scenarios-app.mjs"
   }
 }

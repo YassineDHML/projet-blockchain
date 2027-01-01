@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Délivrance des diplômes</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script type="importmap" nonce="__NONCE__">{"imports":{"ethers":"/vendor/ethers.min.js"}}</script>
+<script type="module" src="/delivrance.mjs"></script>
+</head>
+<body data-rpc="__RPC__">
+<header><div>
+  <h1>Délivrance des diplômes</h1>
+  <p>Service de la scolarité. Seules les empreintes sont inscrites dans le registre, jamais les documents.</p>
+  <p id="etat" class="etat" role="status">Connexion au nœud Université…</p>
+</div></header>
+<main>
+  <section>
+    <h2>1. Compte émetteur</h2>
+    <form id="ouverture" class="ligne">
+      <label>Fichier de clé (keystore)<input type="file" id="keystore" accept=".json" required></label>
+      <label>Mot de passe<input type="password" id="motdepasse" autocomplete="off" required></label>
+      <button>Ouvrir le compte</button>
+    </form>
+    <p id="compte" class="message" role="status"></p>
+  </section>
+  <section>
+    <h2>2. Émettre</h2>
+    <label for="pdfs">Diplômes (PDF, sélection multiple)</label>
+    <input type="file" id="pdfs" accept="application/pdf,.pdf" multiple>
+    <table id="liste" hidden><thead><tr><th>Fichier</th><th>Empreinte SHA-256</th><th>État</th></tr></thead><tbody></tbody></table>
+    <form id="emission" hidden>
+      <fieldset>
+        <label><input type="radio" name="mode" value="lot" checked> Promotion (arbre de Merkle, une transaction)</label>
+        <label><input type="radio" name="mode" value="individuel"> Individuellement (une transaction par diplôme)</label>
+      </fieldset>
+      <div class="ligne">
+        <label id="champ-lot">Identifiant du lot<input id="lot" maxlength="31" required></label>
+        <label>Année de promotion<input type="number" id="promotion" min="1900" max="2100" value="2026" required></label>
+        <button id="emettre" disabled>Émettre</button>
+        <button type="button" id="telecharger" class="secondaire" hidden>Télécharger toutes les preuves</button>
+      </div>
+      <p id="racine" class="aide"></p>
+    </form>
+    <p id="suivi-emission" class="message" role="status"></p>
+  </section>
+  <section>
+    <h2>3. Révoquer un diplôme</h2>
+    <form id="revocation">
+      <div class="ligne">
+        <label>Diplôme (PDF)<input type="file" id="pdf-revoque" accept=".pdf" required></label>
+        <label>Preuve (JSON) <small>si émis par lot</small><input type="file" id="preuve-revoque" accept=".json"></label>
+        <!-- Motifs prédéfinis : le motif est public, un texte libre risquerait de contenir des données personnelles. -->
+        <label>Motif<select id="motif"><option>Erreur administrative</option><option>Conditions d'obtention non remplies</option><option>Fraude constatée</option><option>Diplôme remplacé</option></select></label>
+        <button id="revoquer" disabled>Révoquer</button>
+      </div>
+    </form>
+    <p id="suivi-revocation" class="message" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

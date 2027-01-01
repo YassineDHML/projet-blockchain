@@ -73,6 +73,36 @@ Le déploiement est signé par le compte `admin` et envoyé au nœud Ministère.
 `deploiements/<chainId>.json`, relue ensuite par les scripts et l'application. Pour le rapport de gas :
 `GAS=1 npx hardhat test` (bash) ou `$env:GAS=1; npx hardhat test` (PowerShell).
 
+## Application
+
+Un réseau doit être démarré et le contrat déployé. Dans deux terminaux :
+
+```
+npm run app:delivrance      # http://localhost:3001, nœud Université
+npm run app:verification    # http://localhost:3002, nœud Vérificateur
+```
+
+Utiliser `localhost` et non `127.0.0.1` : chaque nœud n'accepte que l'origine de sa propre application (CORS).
+Pour la délivrance, ouvrir `network/comptes/issuer.json` avec le mot de passe de `network/comptes/mot-de-passe.txt`.
+Le compte `intrus.json` permet de montrer le refus d'un compte non autorisé.
+
+Les mêmes opérations en ligne de commande :
+
+```
+node scripts/generer-diplomes.mjs 12 exemples/diplomes
+node scripts/emettre.mjs individuel exemples/diplomes/diplome-001.pdf
+node scripts/emettre.mjs lot exemples/diplomes --lot GL-2026-B
+node scripts/emettre.mjs revoquer exemples/diplomes/diplome-002.pdf --motif "Erreur administrative" --preuve exemples/preuves/42/diplome-002.preuve.json
+node scripts/verifier.mjs exemples/diplomes/diplome-003.pdf exemples/preuves/42/diplome-003.preuve.json
+node scripts/merkle.mjs construire exemples/diplomes
+node scripts/merkle.mjs verifier exemples/diplomes/diplome-003.pdf exemples/preuves/42/diplome-003.preuve.json
+```
+
+`exemples/preuves/42` et `43` correspondent aux contrats de `deploiements/`. Sur un réseau neuf, redéployer puis réémettre le lot
+pour régénérer des preuves à la bonne adresse.
+
+Test de bout en bout (Chrome installé, profil temporaire) : `npm run scenarios` déroule les scénarios 1 à 6 de l'énoncé.
+
 ## Mesures
 
 ```
@@ -87,11 +117,13 @@ Les résultats bruts sont dans `resultats/`.
 |---|---|
 | `network/` | genesis, comptes de test, docker-compose, scripts de démarrage et de connexion |
 | `contracts/`, `test/`, `scripts/` | contrat Solidity, tests Hardhat, déploiement |
-| `lib/` | arbre de Merkle partagé entre les scripts et l'application |
+| `lib/` | empreintes, arbre de Merkle et vérification, partagés entre les scripts et l'application |
+| `app/` | serveur statique et pages de délivrance et de vérification |
+| `exemples/` | promotion fictive et fichiers de preuve |
 | `deploiements/` | adresses des contrats et ABI |
 | `experiences/`, `resultats/` | scripts de mesure et données brutes |
 | `docs/` | note bibliographique et comptes rendus hebdomadaires |
 | `rapport/` | rapport LaTeX, bibliographie et captures |
-| `outils/` | capture d'écran de console (Windows) |
+| `outils/` | scénarios dans le navigateur, capture de console (Windows) |
 
 Les documents LaTeX se compilent sans installation locale : `sh rapport/compiler.sh docs/note-bibliographique.tex`.
